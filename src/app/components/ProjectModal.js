@@ -17,7 +17,7 @@ const ProjectModal = () => {
       const timer = setTimeout(() => {
         setIsOpen(true);
         sessionStorage.setItem("hasShownProjectModal", "true");
-      }, 3000); // Show after 3 seconds
+      }, 1000); // Show after 3 seconds
 
       return () => clearTimeout(timer);
     }
