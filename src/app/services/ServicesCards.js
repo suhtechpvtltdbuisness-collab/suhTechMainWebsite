@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Briefcase,
   Layers,
+  Megaphone,
   LifeBuoy,
 } from "lucide-react";
 
@@ -57,6 +58,13 @@ const services = [
     summary:
       "Architecture reviews, transformation roadmaps, fractional CTO advisory, and PMO modernization.",
     icon: Briefcase,
+  },
+  {
+    title: "Digital Marketing",
+    slug: "digital-marketing",
+    summary:
+      "SEO, social media, Google & Meta ads, content, and analytics that turn clicks into qualified leads.",
+    icon: Megaphone,
   },
   {
     title: "SaaS Development",

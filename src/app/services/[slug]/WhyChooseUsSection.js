@@ -47,6 +47,11 @@ const headerContent = {
     description:
       "We bridge business needs with technology solutions to improve efficiency, reduce costs, and support growth.",
   },
+  "digital-marketing": {
+    title: "Why Choose Us",
+    description:
+      "We combine creative content, targeted campaigns, and clear analytics to grow your visibility, leads, and sales.",
+  },
   "saas-development": {
     title: "Why Choose Us",
     description:
@@ -100,8 +105,43 @@ const items = [
   },
 ];
 
+const marketingItems = [
+  {
+    title: "Data Driven Strategy",
+    description: "Campaigns planned around your audience and goals.",
+    icon: Code2,
+  },
+  {
+    title: "Creative Content",
+    description: "Posts, reels, and ad creatives that match your brand.",
+    icon: Layers,
+  },
+  {
+    title: "Targeted Advertising",
+    description: "Google and Meta ads focused on quality leads.",
+    icon: Briefcase,
+  },
+  {
+    title: "SEO Growth",
+    description: "Better search rankings and steady organic traffic.",
+    icon: Cloud,
+  },
+  {
+    title: "Transparent Reporting",
+    description: "Clear numbers on traffic, leads, and ad spend.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Dedicated Support",
+    description: "A team that stays with you and keeps optimizing.",
+    icon: LifeBuoy,
+  },
+];
+
 export default function WhyChooseUsSection({ slug }) {
   const [active, setActive] = useState(0);
+
+  const cards = slug === "digital-marketing" ? marketingItems : items;
 
   const header = headerContent[slug] || {
     title: "Why Choose Us",
@@ -128,7 +168,7 @@ export default function WhyChooseUsSection({ slug }) {
 
         {/* CARDS */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {items.map((item, i) => {
+          {cards.map((item, i) => {
             const Icon = item.icon;
             const isActive = i === active;
 

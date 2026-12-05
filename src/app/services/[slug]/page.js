@@ -652,6 +652,89 @@ const serviceCatalog = {
     ],
   },
 
+  "digital-marketing": {
+    title: "Digital Marketing",
+    subtitle: "Grow your brand, traffic, and leads online.",
+    overview:
+      "Data-driven SEO, social media, paid ads, and content marketing that help your business get found and convert visitors into customers.",
+    outcomes: [
+      "Higher visibility on Google and social media.",
+      "More qualified leads from targeted campaigns.",
+      "Clear tracking of what every campaign delivers.",
+    ],
+    featureHeading: "Grow Faster With Our Marketing Solutions",
+    featureDescription:
+      "Strategy, creatives, and campaign management built around your business goals.",
+    pricingHeading: "Flexible Plans For Your Digital Marketing Needs",
+    pricingDescription:
+      "Every business is different, so we quote based on your goals, channels, and scale.",
+    pricing: [
+      {
+        title: "Silver Package – Starter Marketing",
+        bestFor: "Local businesses & new brands",
+        price: "Custom Quote",
+        billing: "Monthly",
+        features: [
+          "Google Business Profile setup",
+          "Social media management (2 platforms)",
+          "12 creative posts per month",
+          "Basic on-page SEO",
+          "Keyword research",
+          "Monthly performance report",
+        ],
+      },
+      {
+        title: "Gold Package – Growth Marketing",
+        bestFor: "Growing teams & brands",
+        price: "Custom Quote",
+        billing: "Monthly",
+        featured: true,
+        features: [
+          "Everything in Silver",
+          "Google & Meta ads management",
+          "On-page and technical SEO",
+          "Content and blog writing",
+          "Reels and video creatives",
+          "Conversion tracking setup",
+          "Fortnightly review calls",
+        ],
+      },
+      {
+        title: "Platinum Package – Performance Marketing",
+        bestFor: "Scaling businesses",
+        price: "Custom Quote",
+        billing: "Monthly",
+        features: [
+          "Everything in Gold",
+          "Multi-channel campaign strategy",
+          "Link building and off-page SEO",
+          "Landing page optimization",
+          "Email and WhatsApp marketing",
+          "Remarketing campaigns",
+          "Dedicated account manager",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which digital marketing services do you offer?",
+        a: "SEO, social media marketing, Google and Meta ads, content marketing, email and WhatsApp campaigns, and analytics.",
+      },
+      {
+        q: "How soon will we see results?",
+        a: "Paid ads can bring traffic within days. SEO usually takes 3 to 6 months to show steady growth.",
+      },
+      {
+        q: "Is the ad budget included in the package?",
+        a: "No. Ad spend is paid separately to platforms like Google and Meta. Our fee covers strategy and management.",
+      },
+      {
+        q: "Do you provide performance reports?",
+        a: "Yes. We share clear reports covering traffic, leads, ad performance, and next steps.",
+      },
+    ],
+  },
+
   "saas-development": {
     title: "SaaS Development",
     subtitle: "Build scalable SaaS platforms.",

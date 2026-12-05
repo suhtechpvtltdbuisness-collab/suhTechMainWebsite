@@ -6,7 +6,7 @@ import { Award, CheckCircle, Globe, Users } from "lucide-react";
 const stats = [
   {
     icon: <Users size={24} />,
-    value: "500+",
+    value: "100+",
     label: "Clients Worldwide",
     description: "Trusted by startups and enterprises",
   },

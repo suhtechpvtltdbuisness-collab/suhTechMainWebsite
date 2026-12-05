@@ -135,6 +135,7 @@ function FooterSection() {
       links: [
         { name: "Cybersecurity", href: "/services/cybersecurity" },
         { name: "IT Consulting", href: "/services/it-consulting" },
+        { name: "Digital Marketing", href: "/services/digital-marketing" },
         { name: "SaaS Development", href: "/services/saas-development" },
         { name: "Support", href: "/services/maintenance-and-support" },
       ],

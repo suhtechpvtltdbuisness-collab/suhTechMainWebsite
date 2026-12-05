@@ -15,6 +15,7 @@ export default function sitemap() {
     '/services/ai-and-automation',
     '/services/cybersecurity',
     '/services/it-consulting',
+    '/services/digital-marketing',
     '/services/saas-development',
     '/services/maintenance-and-support',
     '/services/startup-solutions',

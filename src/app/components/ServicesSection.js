@@ -8,6 +8,7 @@ import {
   Cloud,
   Code2,
   Layers,
+  Megaphone,
   LifeBuoy,
   ShieldCheck,
   Smartphone,
@@ -57,6 +58,13 @@ const services = [
       "Architecture reviews, digital transformation roadmaps, and fractional CTO advisory.",
     icon: Briefcase,
     slug: "it-consulting",
+  },
+  {
+    title: "Digital Marketing",
+    slug: "digital-marketing",
+    description:
+      "SEO, social media, Google & Meta ads, and content marketing that turn traffic into qualified leads.",
+    icon: Megaphone,
   },
   {
     title: "SaaS Development",
