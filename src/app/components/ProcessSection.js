@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { Code, FileSearch, Lightbulb, Palette, Rocket, TestTube, Wrench } from "lucide-react";
 // import  images from "next/images";
-const steps = [
+const builtInSteps = [
   {
     title: "Requirement Analysis",
     subtitle: "Step 1",
@@ -54,7 +54,16 @@ const steps = [
   },
 ];
 
-export default function ProcessSection() {
+/** `content` comes from Page content → Home → Process (admin); empty → built-in steps. */
+export default function ProcessSection({ content = {} }) {
+  const steps = content.steps?.length
+    ? content.steps.map((s, i) => ({
+        ...builtInSteps[i % builtInSteps.length],
+        title: s.title,
+        description: s.description,
+        subtitle: `Step ${i + 1}`,
+      }))
+    : builtInSteps;
   return (
     <section className="relative min-h-screen bg-gradient-to-b from-white to-gray-50 dark:from-gray-950 dark:to-gray-900 text-gray-900 dark:text-white overflow-hidden py-16 md:py-32">
       <div className="container mx-auto px-4 md:px-6 lg:px-20">
@@ -67,7 +76,7 @@ export default function ProcessSection() {
             transition={{ duration: 0.5 }}
             className="text-blue-500 dark:text-blue-400 text-sm tracking-widest uppercase mb-4"
           >
-            Our Process
+            {content.eyebrow || "Our Process"}
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: -20 }}
@@ -76,7 +85,7 @@ export default function ProcessSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-blue-300"
           >
-            How We Build
+            {content.heading || "How We Build"}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: -20 }}
@@ -85,7 +94,7 @@ export default function ProcessSection() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-6 text-gray-600 dark:text-gray-400 text-base md:text-lg max-w-2xl md:mx-auto"
           >
-            Our battle-tested 7-step process ensures your project succeeds from concept to launch.
+            {content.subheading || "Our battle-tested 7-step process ensures your project succeeds from concept to launch."}
           </motion.p>
         </div>
 

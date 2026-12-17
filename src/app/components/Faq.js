@@ -3,10 +3,13 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, CheckCircle, Plus, Send } from "lucide-react";
 import { useRef, useState } from "react";
+import { mergeBySlug } from "@/lib/merge";
 
-function FAQSection() {
+/** `items`: FAQs from the admin, shown first; built-in questions follow. */
+function FAQSection({ items }) {
   const [formData, setFormData] = useState({
     name: "",
+    email: "",
     interest: "",
     favorite: "",
   });
@@ -44,7 +47,7 @@ function FAQSection() {
       if (!response.ok) throw new Error(result.error || "Failed to submit");
 
       setSubmitSuccess(true);
-      setFormData({ name: "", interest: "", favorite: "" });
+      setFormData({ name: "", email: "", interest: "", favorite: "" });
       setTimeout(() => setSubmitSuccess(false), 5000);
 
       // Meta Pixel Lead: only after the API confirms success. No parameters
@@ -60,7 +63,7 @@ function FAQSection() {
     }
   };
 
-  const faqItems = [
+  const builtInFaqs = [
     {
       question: "How fast can you kick off a project?",
       answer: "Discovery workshops begin within five business days. Once scope is agreed, your dedicated pod starts sprint one in under two weeks with a shared backlog and success metrics.",
@@ -86,6 +89,8 @@ function FAQSection() {
       answer: "Absolutely. Every go-live includes 30 days of hypercare plus optional 24/7 monitoring, feature grooming, SEO upkeep, and analytics reporting.",
     },
   ];
+
+  const faqItems = mergeBySlug(items, builtInFaqs, "question");
 
   return (
     <section className="relative w-full py-20 lg:py-32 overflow-hidden bg-gray-50/50 dark:bg-gray-900/50">
@@ -137,7 +142,7 @@ function FAQSection() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.3 }}
                       >
-                        <div className="px-6 pb-6 text-gray-600 dark:text-gray-300 leading-relaxed">
+                        <div className="px-6 pb-6 text-gray-600 dark:text-gray-300 leading-relaxed whitespace-pre-line">
                           {item.answer}
                         </div>
                       </motion.div>
@@ -176,6 +181,20 @@ function FAQSection() {
                     required
                     className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
                     placeholder="Mayank jha"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+                    placeholder="you@company.com"
                   />
                 </div>
 

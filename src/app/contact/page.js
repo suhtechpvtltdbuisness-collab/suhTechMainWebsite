@@ -1,8 +1,11 @@
 import NavBar from "../components/NavBar";
 import FooterSection from "../components/FooterSection";
 import ContactFormSection from "../components/ContactForm";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const revalidate = 60;
+
+const baseMetadata = {
   title: "Contact Us - Web Development & DevOps Services | SUH Tech",
   description:
     "Contact SUH Tech Private Limited for web application development and DevOps services. Get a free consultation for your web app project, DevOps automation, or cloud infrastructure needs. Expert IT services team ready to help.",
@@ -34,6 +37,11 @@ export const metadata = {
     icon: "/icons/SUHTechLogo (1).svg",
   },
 };
+
+/** Page content → SEO → Contact (admin) overrides the built-in metadata. */
+export async function generateMetadata() {
+  return pageMetadata("contact", baseMetadata);
+}
 
 export default function ContactPage() {
   return (

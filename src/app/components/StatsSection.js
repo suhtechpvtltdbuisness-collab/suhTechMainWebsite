@@ -30,12 +30,21 @@ const stats = [
   },
 ];
 
-const StatsSection = () => {
+const icons = [Users, CheckCircle, Globe, Award];
+
+/** `items` ({ value, label, caption }) come from the admin; empty → built-in stats. */
+const StatsSection = ({ items }) => {
+  const list = items?.length
+    ? items.map((s, i) => {
+        const Icon = icons[i % icons.length];
+        return { icon: <Icon size={24} />, value: s.value, label: s.label, description: s.caption || "" };
+      })
+    : stats;
   return (
     <section className="py-16 bg-white dark:bg-gray-900/50">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {stats.map((stat, index) => (
+          {list.map((stat, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}

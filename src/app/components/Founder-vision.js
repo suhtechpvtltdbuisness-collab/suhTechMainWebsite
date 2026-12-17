@@ -5,6 +5,7 @@ import { ArrowRight, ShieldCheck, Lightbulb, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { isRemoteImage } from "@/lib/image";
 
 // Animation variants (HeroSection style)
 const container = {
@@ -24,8 +25,16 @@ const fadeUp = {
   },
 };
 
-const FoundersVision = () => {
+const DEFAULT_HEADING = "Building Solutions That Truly Matter";
+const VALUE_ICONS = [ShieldCheck, Lightbulb, Users];
+
+/** `about` comes from the admin: Page content → About. Empty fields keep the built-in text. */
+const FoundersVision = ({ about = {} }) => {
   const router = useRouter();
+  const customHeading =
+    about.heading && about.heading.replace(/\s+/g, " ").trim() !== DEFAULT_HEADING ? about.heading : null;
+  const adminValues = (about.values || []).filter((v) => v?.title);
+  const heroImage = about.heroImage || "/Building-solutuion.svg";
   
   return (
     <section className="relative w-full overflow-hidden bg-gradient-to-br from-purple-500/10 via-transparent to-blue-500/10 dark:from-purple-400/10 dark:via-transparent dark:to-blue-300/10 text-slate-900 dark:text-slate-50">
@@ -106,26 +115,37 @@ const FoundersVision = () => {
           >
             <div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6">
-                Building Solutions <br />
-                <span className="bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 bg-clip-text text-transparent animate-gradient">
-                  That Truly Matter
-                </span>
+                {customHeading ? (
+                  <span className="whitespace-pre-line">{customHeading}</span>
+                ) : (
+                  <>
+                    Building Solutions <br />
+                    <span className="bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 bg-clip-text text-transparent animate-gradient">
+                      That Truly Matter
+                    </span>
+                  </>
+                )}
               </h2>
-              <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                We are dedicated to addressing the most challenging problems our
-                customers face. Our focus is on creating innovative and
-                impactful solutions that deliver real value and drive progress.
-                By listening to our users, we build features that solve their
-                core needs, making their work more efficient and effective.
+              <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl whitespace-pre-line">
+                {about.intro || (
+                  <>
+                    We are dedicated to addressing the most challenging problems our
+                    customers face. Our focus is on creating innovative and
+                    impactful solutions that deliver real value and drive progress.
+                    By listening to our users, we build features that solve their
+                    core needs, making their work more efficient and effective.
+                  </>
+                )}
               </p>
             </div>
 
             <div className="flex justify-center">
               <div className="relative w-full max-w-md aspect-[4/3] rounded-2xl overflow-hidden shadow-xl shadow-slate-900/15 dark:shadow-black/40">
                 <Image
-                  src="/Building-solutuion.svg"
+                  src={heroImage}
                   alt="Team collaborating at whiteboard"
                   fill
+                  unoptimized={isRemoteImage(heroImage)}
                   className="object-cover"
                 />
               </div>
@@ -155,6 +175,26 @@ const FoundersVision = () => {
               What <span className="bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-blue-300">Drives Us</span>
             </h2>
 
+            {adminValues.length > 0 ? (
+            <div className="grid gap-6 md:grid-cols-3">
+              {adminValues.map((v, i) => {
+                const Icon = VALUE_ICONS[i % VALUE_ICONS.length];
+                return (
+                  <div key={i} className="rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 px-6 py-7 shadow-sm">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Icon className="w-5 h-5 text-teal-500" />
+                      <span className="text-sm font-semibold tracking-wide text-slate-900 dark:text-slate-50">
+                        {v.title}
+                      </span>
+                    </div>
+                    <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {v.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+            ) : (
             <div className="grid gap-6 md:grid-cols-3">
               {/* Card 1 */}
               <div className="rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 px-6 py-7 shadow-sm">
@@ -198,6 +238,7 @@ const FoundersVision = () => {
                 </p>
               </div>
             </div>
+            )}
           </motion.section>
 
           {/* Looking Ahead */}

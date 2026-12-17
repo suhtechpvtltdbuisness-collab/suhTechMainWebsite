@@ -4,6 +4,16 @@ import { notFound } from "next/navigation";
 import FooterSection from "../../components/FooterSection";
 import NavBar from "../../components/NavBar";
 import WhyChooseUsSection from "./WhyChooseUsSection";
+import { getBySlug, getList, mapServiceDetail, seoMetadata } from "@/lib/suhApi";
+
+export const revalidate = 60;
+
+/** A service saved in the admin wins over the built-in page with the same slug. */
+async function loadService(slug) {
+  const fromApi = await getBySlug("services", slug);
+  if (fromApi) return { ...mapServiceDetail(fromApi), fromApi: true };
+  return serviceCatalog[slug] || null;
+}
 
 /* ===============================
    SERVICE DATA (UNCHANGED)
@@ -1060,7 +1070,7 @@ const serviceCatalog = {
 ================================ */
 export default async function ServiceDetailPage({ params }) {
   const { slug } = await params;
-  const data = serviceCatalog[slug];
+  const data = await loadService(slug);
 
   if (!data) notFound();
 
@@ -1088,7 +1098,7 @@ export default async function ServiceDetailPage({ params }) {
             {data.subtitle}
           </p>
 
-          <p className="mt-4 max-w-3xl mx-auto text-sm md:text-base text-gray-500">
+          <p className="mt-4 max-w-3xl mx-auto text-sm md:text-base text-gray-500 whitespace-pre-line">
             {data.overview}
           </p>
 
@@ -1111,8 +1121,8 @@ export default async function ServiceDetailPage({ params }) {
           {/* Hero Image */}
           <div className="relative mt-10 md:mt-12 max-w-full md:max-w-5xl mx-auto z-20 px-4">
            <img
-  src="/images/Rectangle_Web_Development.svg"
-  alt="Web Development"
+  src={data.image || "/images/Rectangle_Web_Development.svg"}
+  alt={data.title}
   className="rounded-2xl shadow-xl w-full"
 />
           </div>
@@ -1168,7 +1178,7 @@ export default async function ServiceDetailPage({ params }) {
           </p>
 
           <ul className="space-y-5">
-            {data.outcomes.map((item) => (
+            {[...(data.outcomes || []), ...(data.fromApi ? data.process || [] : [])].map((item) => (
               <li key={item} className="flex items-center gap-4">
                 <div className="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center">
                   <Check className="w-4 h-4 text-white" />
@@ -1186,6 +1196,7 @@ export default async function ServiceDetailPage({ params }) {
 
 
       {/* ================= PRICING ================= */}
+    {data.pricing?.length > 0 && (
     <section
   id="pricing"
   className="py-24 bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100"
@@ -1224,6 +1235,7 @@ export default async function ServiceDetailPage({ params }) {
               {plan.title}
             </h3>
 
+            {plan.bestFor && (
             <p
               className={`mb-6
                 ${
@@ -1235,7 +1247,9 @@ export default async function ServiceDetailPage({ params }) {
             >
               Best for: {plan.bestFor}
             </p>
+            )}
 
+            {plan.price && (
             <p className="text-3xl font-bold mb-6">
               {plan.price}{" "}
               <span
@@ -1250,6 +1264,7 @@ export default async function ServiceDetailPage({ params }) {
                 ({plan.billing})
               </span>
             </p>
+            )}
 
             <button
               className={`w-full py-3 rounded-full font-semibold mb-8 transition
@@ -1265,6 +1280,7 @@ export default async function ServiceDetailPage({ params }) {
           </div>
 
           {/* FEATURES */}
+          {plan.features?.length > 0 && (
           <div>
             <p className="font-semibold mb-4">
               Features Include:
@@ -1288,15 +1304,18 @@ export default async function ServiceDetailPage({ params }) {
               ))}
             </ul>
           </div>
+          )}
         </div>
       );
     })}
   </div>
 </section>
+    )}
 
 
 
       {/* ================= FAQ ================= */}
+      {data.faqs?.length > 0 && (
       <section className="py-24 bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100">
   <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 px-6 items-start">
 
@@ -1353,6 +1372,7 @@ export default async function ServiceDetailPage({ params }) {
 
   </div>
 </section>
+      )}
 
 
       {/* ================= CTA ================= */}
@@ -1401,13 +1421,14 @@ function Stat({ value, label }) {
 /* ===============================
    STATIC + SEO
 ================================ */
-export function generateStaticParams() {
-  return Object.keys(serviceCatalog).map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  const fromApi = (await getList("services")).map((s) => s.slug).filter(Boolean);
+  return [...new Set([...Object.keys(serviceCatalog), ...fromApi])].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const data = serviceCatalog[slug];
+  const data = await loadService(slug);
 
   if (!data) {
     return {
@@ -1416,8 +1437,8 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  return {
+  return seoMetadata(data.seo, {
     title: `${data.title} Services | SUH Tech`,
     description: data.subtitle,
-  };
+  });
 }

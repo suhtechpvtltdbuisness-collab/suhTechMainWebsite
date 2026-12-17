@@ -4,18 +4,28 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { isRemoteImage } from "@/lib/image";
 
-const HeroSection = () => {
+const DEFAULT_HEADLINE = "Build Secure, Web Applications & Future-Ready Tech.";
+
+/**
+ * `hero` comes from the admin (Hero Banners or Page content → Home → Hero).
+ * Any field left empty keeps the built-in text below.
+ */
+const HeroSection = ({ hero = {} }) => {
   const router = useRouter();
   const { scrollY } = useScroll();
   const scale = useTransform(scrollY, [0, 200], [1, 0.95]);
   const opacity = useTransform(scrollY, [0, 200], [1, 0.8]);
 
-  const handleBookDemo = () => router.push("/contact");
-  const handleDiscover = () => router.push("/services");
+  const go = (href) => (/^https?:\/\//.test(href) ? window.open(href, "_blank", "noopener") : router.push(href));
+  const handleBookDemo = () => go(hero.primaryHref || "/contact");
+  const handleDiscover = () => go(hero.secondaryHref || "/services");
+  const customHeadline =
+    hero.headline && hero.headline.replace(/\s+/g, " ").trim() !== DEFAULT_HEADLINE ? hero.headline : null;
 
   // right-side blue hero image (local)
-  const heroImg = "/images/Hero section Img (2).png";
+  const heroImg = hero.image || "/images/Hero section Img (2).png";
 
   return (
     <section id="hero" className="relative w-full overflow-hidden pt-8 md:pt-12 pb-12 md:pb-16 lg:pb-20">
@@ -46,7 +56,7 @@ const HeroSection = () => {
             >
               <Sparkles size={16} className="text-purple-600 dark:text-purple-400" />
               <span className="text-sm font-medium text-gray-800 dark:text-gray-200">
-                Next-Gen IT Solutions
+                {hero.badge || "Next-Gen IT Solutions"}
               </span>
             </motion.div>
 
@@ -54,18 +64,28 @@ const HeroSection = () => {
               className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-900 dark:text-white leading-[1.1] mb-6"
               variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
             >
-              Build Secure, <br />
-              <span className="bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 bg-clip-text text-transparent animate-gradient">
-                Web Applications
-              </span> <br />
-              & Future-Ready Tech.
+              {customHeadline ? (
+                <span className="whitespace-pre-line">{customHeadline}</span>
+              ) : (
+                <>
+                  Build Secure, <br />
+                  <span className="bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 bg-clip-text text-transparent animate-gradient">
+                    Web Applications
+                  </span> <br />
+                  & Future-Ready Tech.
+                </>
+              )}
             </motion.h1>
 
             <motion.p
               className="text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-xl md:mx-auto lg:mx-0 leading-relaxed"
               variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
             >
-              We transform ambitious ideas into scalable technology. As a leading <strong>Web Development</strong> company, we engineer growth from AI-driven platforms to seamless mobile experiences.
+              {hero.subheadline || (
+                <>
+                  We transform ambitious ideas into scalable technology. As a leading <strong>Web Development</strong> company, we engineer growth from AI-driven platforms to seamless mobile experiences.
+                </>
+              )}
             </motion.p>
 
             <motion.div
@@ -78,7 +98,7 @@ const HeroSection = () => {
               >
                 <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <span className="relative flex items-center gap-2 group-hover:text-black transition-colors">
-                  Start Your Project <ArrowRight size={18} />
+                  {hero.primaryCta || "Start Your Project"} <ArrowRight size={18} />
                 </span>
               </button>
 
@@ -87,7 +107,7 @@ const HeroSection = () => {
                 className="px-8 py-4 rounded-full  bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10  text-gray-900 dark:text-white font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1
                 hover:bg-gradient-to-r from-purple-600 to-blue-600 hover:text-white "
               >
-                View Services
+                {hero.secondaryCta || "View Services"}
               </button>
             </motion.div>
           </motion.div>
@@ -105,6 +125,7 @@ const HeroSection = () => {
                 width={1200}
                 height={1200}
                 priority
+                unoptimized={isRemoteImage(heroImg)}
                 className="w-full h-auto object-contain transform hover:scale-105 transition-transform duration-700 ease-out"
               />
             </div>

@@ -5,7 +5,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
 
-export default function PricingSection() {
+/**
+ * `content` comes from Page content → Home → Pricing (admin). Plans saved there
+ * replace the built-in ones; "features" is one feature per line.
+ */
+export default function PricingSection({ content = {} }) {
   const router = useRouter();
   const [activeCard, setActiveCard] = useState("enterprise");
   const [expanded, setExpanded] = useState({});
@@ -13,7 +17,7 @@ export default function PricingSection() {
   const defaultHeight = 480;
   const activeHeight = 600;
 
-  const cards = [
+  const builtInCards = [
     {
       id: "startup",
       name: "Startup",
@@ -82,6 +86,18 @@ export default function PricingSection() {
     },
   ];
 
+  const cards = content.plans?.length
+    ? content.plans.map((p, i) => ({
+        id: String(p.name || `plan-${i}`).toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        name: p.name,
+        price: p.price,
+        featured: Boolean(p.popular),
+        badge: p.popular,
+        bullets: String(p.features || "").split("\n").map((f) => f.trim()).filter(Boolean),
+      }))
+    : builtInCards;
+  const note = content.note || "18% GST Applicable On All Orders";
+
   const toggleExpand = (id) => {
     setExpanded((prev) => ({
       ...prev,
@@ -97,15 +113,15 @@ export default function PricingSection() {
         {/* HEADER */}
         <div className="text-center mb-12">
           <p className="inline-block px-6 py-1 rounded-full text-base font-medium border border-blue-500/40 dark:border-blue-400/40 text-blue-500 dark:text-blue-400 mb-4">
-            Pricing
+            {content.eyebrow || "Pricing"}
           </p>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-blue-300 leading-tight mb-4">
-            Choose the Plan That Fits You
+            {content.heading || "Choose the Plan That Fits You"}
           </h2>
 
           <p className="max-w-xl mx-auto text-gray-600 dark:text-gray-300">
-            Compare features and pick what suits your needs.
+            {content.subheading || "Compare features and pick what suits your needs."}
           </p>
         </div>
 
@@ -165,7 +181,7 @@ export default function PricingSection() {
 
                     {c.featured && (
                       <span className="text-xs px-2 py-1 rounded-full bg-purple-600 text-white">
-                        Popular
+                        {c.badge || "Popular"}
                       </span>
                     )}
                   </div>
@@ -179,7 +195,7 @@ export default function PricingSection() {
                     </div>
 
                     <div className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                      18% GST Applicable On All Orders
+                      {note}
                     </div>
                   </div>
 

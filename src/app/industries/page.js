@@ -5,7 +5,11 @@ import IndustriesSection from "../components/IndustriesSection";
 // import OurTeam from "../../app/components/OurTeam"
 import FoundersVision from "../components/Founder-vision";
 import AboutSuhTech from "../components/AboutSuhTech";
-export const metadata = {
+import { getPageContent } from "@/lib/suhApi";
+import { pageMetadata } from "@/lib/seo";
+
+export const revalidate = 60;
+const baseMetadata = {
   title: "Industries We Serve - Web Development & DevOps Solutions | SUH Tech",
   description:
     "SUH Tech Private Limited provides specialized web application development and DevOps solutions for FinTech, HealthTech, InsurTech, E-commerce, SaaS, and enterprise sectors. Industry-specific IT services with deep domain expertise.",
@@ -30,14 +34,19 @@ export const metadata = {
   },
 };
 
-export default function IndustriesPage() {
+export async function generateMetadata() {
+  return pageMetadata("about", baseMetadata);
+}
+
+export default async function IndustriesPage() {
+  const about = (await getPageContent("about")) || {};
   return (
     <main className="min-h-screen bg-background text-foreground">
       <NavBar />
       <div className="mt-16 md:mt-20 lg:mt-24">
-              <FoundersVision />
+              <FoundersVision about={about} />
       </div>
-      <AboutSuhTech />
+      <AboutSuhTech about={about} />
       {/* <div className="mt-16 md:mt-20 lg:mt-24">
         <CoreValue />
       </div> */}

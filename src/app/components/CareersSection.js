@@ -1,60 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Briefcase, Handshake, Gift, Users, TrendingUp, ArrowRight } from "lucide-react";
 
-const CareersSection = () => {
-  const [jobs, setJobs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
-
-  useEffect(() => {
-    const loadJobs = async () => {
-      try {
-        const res = await fetch("/api/jobs");
-        const data = await res.json();
-        setJobs(data.jobs || []);
-      } catch (error) {
-        console.error("Error loading jobs:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadJobs();
-  }, []);
-
-  const openings = loading
-    ? []
-    : jobs.filter((job) => job.isActive !== false);
-
-  const handleNotify = async () => {
-    const email = prompt("Enter your email to get notified when we’re hiring:");
-    if (!email) return;
-    if (!email.includes("@")) {
-      alert("Please enter a valid email address.");
-      return;
-    }
-    try {
-      setSubmitting(true);
-      const res = await fetch("/api/job-alerts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        alert("✅ You’ll be notified when new roles open!");
-      } else {
-        alert("❌ Something went wrong. Try again later.");
-      }
-    } catch (err) {
-      alert("❌ Network error. Please try again.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
+/** `items`: open jobs from the admin (Website → Jobs), loaded on the server. */
+const CareersSection = ({ items }) => {
+  const openings = (items || []).filter((job) => job.isActive !== false);
 
   return (
     <div className="w-full bg-gradient-to-br from-violet-50/50 via-white to-indigo-50/30 dark:from-slate-950 dark:via-slate-950 dark:to-indigo-950/20 overflow-hidden">
@@ -265,8 +217,11 @@ const CareersSection = () => {
                     </h3>
 
                     <p className="text-xs text-blue-600 dark:text-blue-400 font-semibold mt-1">
-                      {job.type || "Remote • Full time"} • {job.location || "Remote"}
+                      {[job.type || "Full time", job.location || "Remote", job.experience].filter(Boolean).join(" • ")}
                     </p>
+                    {job.salary && (
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{job.salary}</p>
+                    )}
                   </div>
 
                   <p className="text-sm text-gray-600 dark:text-gray-300 flex-1 leading-relaxed line-clamp-3">
@@ -276,7 +231,7 @@ const CareersSection = () => {
                   <button
                     onClick={() =>
                       window.open(
-                        `mailto:hr@suhtech.top?subject=Application for ${job.title}`,
+                        `mailto:${job.applyEmail || "hr@suhtech.top"}?subject=${encodeURIComponent(`Application for ${job.title}`)}`,
                         "_self"
                       )
                     }

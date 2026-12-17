@@ -4,8 +4,23 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
+import { isRemoteImage } from "@/lib/image";
 
-export default function Project() {
+const DEFAULT_TITLE = "SkillGuru LMS Platform";
+const DEFAULT_METRICS = [
+    { value: "100+", label: "Courses" },
+    { value: "5k+", label: "Learners" },
+];
+
+/**
+ * `featured` comes from the admin: a portfolio project marked "Featured", or
+ * Page content → Home → Featured project. Empty fields keep the built-in text.
+ */
+export default function Project({ featured = {} }) {
+    const customTitle = featured.title && featured.title.trim() !== DEFAULT_TITLE ? featured.title : null;
+    const metrics = featured.metrics?.length ? featured.metrics : DEFAULT_METRICS;
+    const href = featured.href || "https://www.suhtech.in/";
+    const external = /^https?:\/\//.test(href);
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -47,19 +62,31 @@ export default function Project() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2 }}
                             >
-                                Featured Project
+                                {featured.eyebrow || "Featured Project"}
                             </motion.span>
-                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight">
-                                Skill<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Guru</span>
-                            </h2>
-                            <h3 className="text-xl md:text-2xl font-medium text-slate-600 dark:text-slate-300 mt-2">
-                                LMS Platform
-                            </h3>
+                            {customTitle ? (
+                                <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight">
+                                    {customTitle}
+                                </h2>
+                            ) : (
+                                <>
+                                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight">
+                                        Skill<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Guru</span>
+                                    </h2>
+                                    <h3 className="text-xl md:text-2xl font-medium text-slate-600 dark:text-slate-300 mt-2">
+                                        LMS Platform
+                                    </h3>
+                                </>
+                            )}
                         </div>
 
                         <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
-                            Empowering continuous learning with a scalable, high-performance Learning Management System.
-                            Experience structured courses, real-time tracking, and a personalized learning journey designed for the modern era.
+                            {featured.description || (
+                                <>
+                                    Empowering continuous learning with a scalable, high-performance Learning Management System.
+                                    Experience structured courses, real-time tracking, and a personalized learning journey designed for the modern era.
+                                </>
+                            )}
                         </p>
 
                         <div className="flex flex-wrap gap-4">
@@ -68,9 +95,9 @@ export default function Project() {
                                 whileTap={{ scale: 0.95 }}
                             >
                                 <Link
-                                    href="https://www.suhtech.in/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
+                                    href={href}
+                                    target={external ? "_blank" : undefined}
+                                    rel={external ? "noopener noreferrer" : undefined}
                                     className="inline-flex items-center px-8 py-4 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-lg shadow-xl hover:shadow-2xl hover:bg-slate-800 dark:hover:bg-slate-100 transition-all duration-300"
                                 >
                                     View Project
@@ -82,14 +109,12 @@ export default function Project() {
                         </div>
 
                         <div className="flex gap-6 pt-4 border-t border-slate-200 dark:border-slate-800">
-                            <div className="flex flex-col">
-                                <span className="text-3xl font-bold text-slate-900 dark:text-white">100+</span>
-                                <span className="text-sm text-slate-500 uppercase tracking-wide">Courses</span>
-                            </div>
-                            <div className="flex flex-col">
-                                <span className="text-3xl font-bold text-slate-900 dark:text-white">5k+</span>
-                                <span className="text-sm text-slate-500 uppercase tracking-wide">Learners</span>
-                            </div>
+                            {metrics.map((m, i) => (
+                                <div key={i} className="flex flex-col">
+                                    <span className="text-3xl font-bold text-slate-900 dark:text-white">{m.value}</span>
+                                    <span className="text-sm text-slate-500 uppercase tracking-wide">{m.label}</span>
+                                </div>
+                            ))}
                         </div>
                     </motion.div>
 
@@ -107,9 +132,10 @@ export default function Project() {
                         >
                             <div className="aspect-[4/3] relative">
                                 <Image
-                                    src="/images/Skillguru.png"
-                                    alt="SkillGuru LMS Platform"
+                                    src={featured.image || "/images/Skillguru.png"}
+                                    alt={customTitle || "SkillGuru LMS Platform"}
                                     fill
+                                    unoptimized={isRemoteImage(featured.image)}
                                     className="object-cover"
                                     sizes="(max-width: 768px) 100vw, 50vw"
                                 />

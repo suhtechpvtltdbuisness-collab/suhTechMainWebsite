@@ -7,7 +7,19 @@ import { useRouter } from "next/navigation";
 
 const heroImagePath = "/about-hero.svg";
 
-export default function AboutSection() {
+const DEFAULT_HEADING = "Driven by Innovation. Powered by People.";
+const DEFAULT_STATS = [
+  { value: "98%", label: "Client Satisfaction" },
+  { value: "40%", label: "Efficiency Boost" },
+  { value: "180+", label: "Projects Delivered" },
+  { value: "10K+", label: "Hours of Coding" },
+];
+
+/** `about` and `stats` come from the admin (Page content → Home → About block). */
+export default function AboutSection({ about = {}, stats }) {
+  const customHeading =
+    about.heading && about.heading.replace(/\s+/g, " ").trim() !== DEFAULT_HEADING ? about.heading : null;
+  const statList = stats?.length ? stats : DEFAULT_STATS;
   const router = useRouter();
 
   const handleLearnMore = () => {
@@ -54,17 +66,27 @@ export default function AboutSection() {
             transition={{ duration: 0.5 }}
             className="order-1 lg:order-2 text-left md:text-center lg:text-left"
           >
-            <p className="uppercase text-xs tracking-[0.4em] text-blue-500 dark:text-blue-600 mb-6">About Us</p>
+            <p className="uppercase text-xs tracking-[0.4em] text-blue-500 dark:text-blue-600 mb-6">{about.eyebrow || "About Us"}</p>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold leading-tight mb-6 bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-blue-300">
-              Driven by
-              <br />
-              <span className="block">Innovation. Powered</span>
-              <span className="block">by People.</span>
+              {customHeading ? (
+                <span className="whitespace-pre-line">{customHeading}</span>
+              ) : (
+                <>
+                  Driven by
+                  <br />
+                  <span className="block">Innovation. Powered</span>
+                  <span className="block">by People.</span>
+                </>
+              )}
             </h2>
 
             <p className="text-base md:text-lg lg:text-xl text-gray-600 dark:text-gray-300 mb-8 lg:mb-10 max-w-2xl md:mx-auto lg:mx-0">
-              <strong>SUH Tech Private Limited</strong> is a premier <strong>Web Development</strong> and IT services company. With years of experience in custom web applications, SaaS development, and cloud architecture, we empower businesses to adapt to changing technologies and thrive in the digital world.
+              {about.body || (
+                <>
+                  <strong>SUH Tech Private Limited</strong> is a premier <strong>Web Development</strong> and IT services company. With years of experience in custom web applications, SaaS development, and cloud architecture, we empower businesses to adapt to changing technologies and thrive in the digital world.
+                </>
+              )}
             </p>
 
             <div className="flex justify-start md:justify-center lg:justify-start">
@@ -74,7 +96,7 @@ export default function AboutSection() {
               >
                 <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <span className="relative flex items-center gap-2 group-hover:text-black transition-colors">
-                  Learn More
+                  {about.ctaLabel || "Learn More"}
                 </span>
               </button>
             </div>
@@ -83,25 +105,12 @@ export default function AboutSection() {
         {/* Stats row - responsive grid layout */}
         <div className="mt-16 md:mt-20 lg:mt-24">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 lg:gap-12 xl:gap-16">
-            <div className="text-center px-4">
-              <div className="text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl font-extrabold leading-none bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent mb-3 md:mb-4">98%</div>
-              <div className="text-sm md:text-base lg:text-lg text-gray-500 dark:text-gray-400">Client Satisfaction</div>
-            </div>
-
-            <div className="text-center px-4">
-              <div className="text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl font-extrabold leading-none bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent mb-3 md:mb-4">40%</div>
-              <div className="text-sm md:text-base lg:text-lg text-gray-500 dark:text-gray-400">Efficiency Boost</div>
-            </div>
-
-            <div className="text-center px-4">
-              <div className="text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl font-extrabold leading-none bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent mb-3 md:mb-4">180+</div>
-              <div className="text-sm md:text-base lg:text-lg text-gray-500 dark:text-gray-400">Projects Delivered</div>
-            </div>
-
-            <div className="text-center px-4">
-              <div className="text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl font-extrabold leading-none bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent mb-3 md:mb-4">10K+</div>
-              <div className="text-sm md:text-base lg:text-lg text-gray-500 dark:text-gray-400">Hours of Coding</div>
-            </div>
+            {statList.map((stat, i) => (
+              <div key={i} className="text-center px-4">
+                <div className="text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl font-extrabold leading-none bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent mb-3 md:mb-4">{stat.value}</div>
+                <div className="text-sm md:text-base lg:text-lg text-gray-500 dark:text-gray-400">{stat.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

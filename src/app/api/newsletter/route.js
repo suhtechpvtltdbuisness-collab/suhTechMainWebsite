@@ -1,3 +1,4 @@
+import { SUH_API_URL } from '@/lib/suhApi';
 import connectDB from '@/lib/mongodb';
 import { verifyToken } from '@/middleware/auth';
 import Newsletter from '@/models/Newsletter';
@@ -11,12 +12,12 @@ export async function OPTIONS(request) {
   });
 }
 
+/** Subscribes through the SUH Tech API (admin panel → Newsletter subscribers). */
 export async function POST(request) {
   try {
     const corsResponse = handleCORS(request);
     if (corsResponse) return corsResponse;
 
-    await connectDB();
     const { email } = await request.json();
 
     if (!email || !email.includes('@')) {
@@ -26,28 +27,30 @@ export async function POST(request) {
       );
     }
 
-    const existing = await Newsletter.findOne({ email });
-    if (existing) {
-      return NextResponse.json({
-        success: true,
-        message: 'Email already subscribed',
-      }, {
-        headers: corsHeaders(),
-      });
-    }
+    const res = await fetch(`${SUH_API_URL}/public/newsletter/subscribe`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: String(email).trim() }),
+    });
+    const data = await res.json().catch(() => ({}));
 
-    const newsletter = new Newsletter({ email });
-    await newsletter.save();
+    if (!res.ok || data?.success === false) {
+      const details = data?.errors?.map((e) => e.message).join(', ');
+      return NextResponse.json(
+        { error: details || data?.message || 'Subscription failed. Please try again later.' },
+        { status: res.status >= 400 && res.status < 500 ? 400 : 502, headers: corsHeaders() }
+      );
+    }
 
     return NextResponse.json({
       success: true,
-      message: 'Successfully subscribed to newsletter',
+      message: data?.message || 'Successfully subscribed to newsletter',
     }, {
       headers: corsHeaders(),
     });
   } catch (error) {
     return NextResponse.json(
-      { error: error.message },
+      { error: 'Subscription failed. Please try again later.' },
       { status: 500, headers: corsHeaders() }
     );
   }

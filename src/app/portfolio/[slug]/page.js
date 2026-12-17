@@ -4,6 +4,17 @@ import { notFound } from 'next/navigation';
 import NavBar from '../../components/NavBar';
 import FooterSection from '../../components/FooterSection';
 import Image from 'next/image';
+import { getBySlug, getList, mapPortfolioDetail, seoMetadata } from '@/lib/suhApi';
+import { isRemoteImage } from '@/lib/image';
+
+export const revalidate = 60;
+
+/** A project saved in the admin wins over the built-in case study with the same slug. */
+async function loadProject(slug) {
+  const fromApi = await getBySlug('portfolio', slug);
+  if (fromApi) return mapPortfolioDetail(fromApi);
+  return projectCatalog[slug] || null;
+}
 
 const projectCatalog = {
   // 🔵 ORGA
@@ -504,7 +515,7 @@ const projectCatalog = {
 
 async function PortfolioDetailPage({ params }) {
   const { slug } = await params;
-  const data = projectCatalog[slug];
+  const data = await loadProject(slug);
 
   if (!data) notFound();
 
@@ -539,7 +550,13 @@ async function PortfolioDetailPage({ params }) {
                 {data.title}
               </h1>
 
-              <p className='text-base sm:text-lg text-gray-700 dark:text-gray-300 leading-relaxed mt-6'>
+              {(data.client || data.category) && (
+                <p className='text-sm uppercase tracking-[0.2em] text-purple-600 dark:text-purple-400 mt-4'>
+                  {[data.client, data.category].filter(Boolean).join(' · ')}
+                </p>
+              )}
+
+              <p className='text-base sm:text-lg text-gray-700 dark:text-gray-300 leading-relaxed mt-6 whitespace-pre-line'>
                 {data.description}
               </p>
 
@@ -571,6 +588,7 @@ async function PortfolioDetailPage({ params }) {
                   src={data.heroImage}
                   alt={data.title}
                   fill
+                  unoptimized={isRemoteImage(data.heroImage)}
                   className={data.imageFit === 'cover' ? 'object-cover' : 'object-contain'}
                   sizes='600px'
                   priority
@@ -596,6 +614,7 @@ async function PortfolioDetailPage({ params }) {
           <div className='relative pl-16'>
             <div className='absolute left-5 top-0 bottom-0 w-[4px] bg-gray-300 rounded-full'></div>
 
+            {data.challenge && (<>
             {/* PURPLE SEGMENTS */}
             <div
               className='
@@ -623,7 +642,10 @@ async function PortfolioDetailPage({ params }) {
   '
             ></div>
 
+            </>)}
+
             {/* -----CHALLENGE -------------*/}
+            {data.challenge && (
             <div className='mb-28'>
               <h2 className='text-3xl font-bold text-gray-900 dark:text-white mb-3'>
                 {data.challenge.title}
@@ -650,7 +672,37 @@ async function PortfolioDetailPage({ params }) {
               </ul>
             </div>
 
+            )}
+
+            {/* ---------- TECHNOLOGIES + GALLERY (admin projects) ---------- */}
+            {data.technologies?.length > 0 && (
+              <div className='mb-20'>
+                <h2 className='text-3xl font-bold text-gray-900 dark:text-white mb-6'>Technologies</h2>
+                <div className='flex flex-wrap gap-3 max-w-3xl'>
+                  {data.technologies.map((tech) => (
+                    <span key={tech} className='px-4 py-2 rounded-full bg-purple-50 dark:bg-gray-900 border border-purple-100 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-200'>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {data.gallery?.length > 0 && (
+              <div className='mb-20'>
+                <h2 className='text-3xl font-bold text-gray-900 dark:text-white mb-6'>Gallery</h2>
+                <div className='grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl'>
+                  {data.gallery.map((src) => (
+                    <div key={src} className='relative aspect-[4/3] rounded-2xl overflow-hidden shadow-md'>
+                      <Image src={src} alt={data.title} fill unoptimized={isRemoteImage(src)} className='object-cover' sizes='(max-width: 640px) 100vw, 50vw' />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* -------------------- SOLUTION ------------------ */}
+            {data.solution && (
             <div className='mb-28'>
               <h2 className='text-3xl font-bold text-gray-900 dark:text-white mb-3'>
                 {data.solution.title}
@@ -673,7 +725,10 @@ async function PortfolioDetailPage({ params }) {
               </ul>
             </div>
 
+            )}
+
             {/* ------------------- IMPACT ------------------ */}
+            {data.impact?.length > 0 && (
             <div>
               <h2 className='text-3xl font-bold text-gray-900 dark:text-white mb-10'>
                 Impact
@@ -695,6 +750,8 @@ async function PortfolioDetailPage({ params }) {
                 ))}
               </div>
             </div>
+
+            )}
 
             <div className='text-center pt-10'>
               <Link
@@ -725,13 +782,14 @@ async function PortfolioDetailPage({ params }) {
       </div> */
 }
 
-export function generateStaticParams() {
-  return Object.keys(projectCatalog).map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  const fromApi = (await getList('portfolio')).map((p) => p.slug).filter(Boolean);
+  return [...new Set([...Object.keys(projectCatalog), ...fromApi])].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const data = projectCatalog[slug];
+  const data = await loadProject(slug);
 
   if (!data) {
     return {
@@ -745,7 +803,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  return {
+  return seoMetadata(data.seo, {
     title: `${data.title} - Portfolio | SUH Tech Private Limited`,
     description: data.description,
     keywords: [
@@ -765,7 +823,7 @@ export async function generateMetadata({ params }) {
       canonical: `https://www.suhtech.top/portfolio/${slug}`,
     },
     icons: { icon: '/icons/SUHTechLogo (1).svg' },
-  };
+  });
 }
 
 export default PortfolioDetailPage;

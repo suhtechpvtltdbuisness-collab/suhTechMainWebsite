@@ -1,12 +1,8 @@
 import mongoose from "mongoose";
 
-// MongoDB connection string (hardcoded as requested)
-const MONGODB_URI =
-  "mongodb+srv://suhTechMainWebsite:suhTech123@cluster0.d7y4anq.mongodb.net/suhTechDB?retryWrites=true&w=majority";
-
-if (!MONGODB_URI) {
-  throw new Error("Please define the MONGODB_URI environment variable");
-}
+// Only the website's old /api/* routes use MongoDB. Website content now comes
+// from the SUH Tech API (see lib/suhApi.js). Never hardcode the connection string.
+const MONGODB_URI = process.env.MONGODB_URI;
 
 let cached = global.mongoose;
 
@@ -15,6 +11,9 @@ if (!cached) {
 }
 
 async function connectDB() {
+  if (!MONGODB_URI) {
+    throw new Error("MONGODB_URI is not set");
+  }
   if (cached.conn) {
     return cached.conn;
   }
