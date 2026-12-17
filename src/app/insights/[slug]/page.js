@@ -1,14 +1,24 @@
-import connectDB from '@/lib/mongodb';
-import Blog from '@/models/Blog';
 import { notFound } from "next/navigation";
 import FooterSection from "../../components/FooterSection";
 import NavBar from "../../components/NavBar";
 import AnimatedContent from './AnimatedContent';
+import { getBySlug, getList, mapBlog } from "@/lib/suhApi";
+
+export const revalidate = 60;
+
+/** Blogs come from the admin panel (Website → Blogs) via the SUH Tech API. */
+async function loadBlog(slug) {
+  const blog = await getBySlug("blogs", slug);
+  return blog ? mapBlog(blog) : null;
+}
+
+export async function generateStaticParams() {
+  return (await getList("blogs")).filter((b) => b.slug).map((b) => ({ slug: b.slug }));
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  await connectDB();
-  const blog = await Blog.findOne({ slug, isPublished: true });
+  const blog = await loadBlog(slug);
 
   if (!blog) {
     return {
@@ -17,12 +27,15 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  const title = blog.seo?.metaTitle || `${blog.title} | SUH Tech Insights`;
+  const description = blog.seo?.metaDescription || blog.excerpt;
   return {
-    title: `${blog.title} | SUH Tech Insights`,
-    description: blog.excerpt,
+    title,
+    description,
+    ...(blog.seo?.keywords?.length ? { keywords: blog.seo.keywords } : {}),
     openGraph: {
       title: blog.title,
-      description: blog.excerpt,
+      description,
       images: [blog.imageUrl || '/images/og-default.png']
     }
   };
@@ -30,22 +43,9 @@ export async function generateMetadata({ params }) {
 
 export default async function InsightDetailPage({ params }) {
   const { slug } = await params;
-  await connectDB();
+  const blog = await loadBlog(slug);
 
-  // Convert Mongoose document to plain object to avoid serialization errors with Client Components
-  const blogDoc = await Blog.findOne({ slug, isPublished: true }).lean();
-
-  if (!blogDoc) notFound();
-
-  // Handle _id serialization manually if needed, or rely on lean() which returns string _id generally if configured,
-  // but lean() returns Object ID. We must convert it.
-  const blog = {
-    ...blogDoc,
-    _id: blogDoc._id.toString(),
-    createdAt: blogDoc.createdAt?.toISOString(),
-    updatedAt: blogDoc.updatedAt?.toISOString(),
-    publishedAt: blogDoc.publishedAt?.toISOString(),
-  };
+  if (!blog) notFound();
 
   const formattedDate = new Date(blog.createdAt).toLocaleDateString('en-US', {
     year: 'numeric',

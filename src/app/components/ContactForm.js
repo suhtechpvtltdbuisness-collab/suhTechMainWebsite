@@ -2,8 +2,9 @@
 
 import axios from "axios";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useRef, useState } from "react";
+import { useSiteData } from "@/components/SiteDataProvider";
 
 const officeLocations = [
   {
@@ -45,7 +46,25 @@ const officeLocations = [
   },
 ];
 
+const DEFAULT_HEADING = "Got questions? We're always here to help";
+const filled = (v) => (typeof v === "string" && v.trim() ? v.trim() : "");
+
 export default function ContactSection() {
+  // Admin: Settings → Contact (phone/email/address) wins, then Page content → Contact.
+  const { settings, contact: page } = useSiteData();
+  const cms = page || {};
+  const phone = filled(settings?.contact?.phone) || filled(cms.phone) || "8178939033";
+  const supportEmail = filled(settings?.contact?.email) || filled(cms.email) || "reply@suhtech.in";
+  const adminAddress = filled(settings?.contact?.address) || filled(cms.address);
+  const offices = adminAddress
+    ? [{ region: "India", title: "Office", company: settings?.siteName || "SUH TECH Private Limited", address: adminAddress.split(/\n/).map((l) => l.trim()).filter(Boolean) }]
+    : officeLocations;
+  const hours = filled(cms.hours);
+  // Only Google Maps embed links are shown in the map frame.
+  const mapUrl = /^https:\/\/(www\.)?google\.[a-z.]+\/maps\/embed/.test(filled(cms.mapUrl)) ? filled(cms.mapUrl) : "";
+  const customHeading =
+    filled(cms.heading) && cms.heading.replace(/\s+/g, " ").trim() !== DEFAULT_HEADING ? cms.heading : null;
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -134,16 +153,24 @@ export default function ContactSection() {
         {/* Header */}
         <div className="text-left sm:text-center mb-12 lg:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4">
-            <span className="bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-blue-300">
-              Got questions?
-            </span>{" "}
-            <span className="text-gray-600 dark:text-gray-300">
-              We're <br className="hidden sm:block" /> always here to help
-            </span>
+            {customHeading ? (
+              <span className="bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-blue-300">
+                {customHeading}
+              </span>
+            ) : (
+              <>
+                <span className="bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-blue-300">
+                  Got questions?
+                </span>{" "}
+                <span className="text-gray-600 dark:text-gray-300">
+                  We're <br className="hidden sm:block" /> always here to help
+                </span>
+              </>
+            )}
           </h2>
 
           <p className="text-gray-600 dark:text-gray-400 max-w-xl sm:mx-auto">
-            We're open to feedback, collabs, or curious minds. Drop us a message.
+            {filled(cms.subheading) || "We're open to feedback, collabs, or curious minds. Drop us a message."}
           </p>
         </div>
 
@@ -171,7 +198,7 @@ export default function ContactSection() {
                 <h4 className="text-gray-900 dark:text-white font-semibold text-base lg:text-lg">
                   Phone Number
                 </h4>
-                <p className="text-gray-600 dark:text-gray-400 text-sm lg:text-base">8178939033</p>
+                <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 text-sm lg:text-base">{phone}</a>
               </div>
             </div>
 
@@ -191,10 +218,10 @@ export default function ContactSection() {
                   Email Support
                 </h4>
                 <a
-                  href="mailto:reply@suhtech.in"
+                  href={`mailto:${supportEmail}`}
                   className="text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors cursor-pointer text-sm lg:text-base break-all"
                 >
-                  reply@suhtech.in
+                  {supportEmail}
                 </a>
               </div>
             </div>
@@ -215,7 +242,7 @@ export default function ContactSection() {
                   Office Locations
                 </h4>
                 <div className="mt-4 grid gap-3">
-                  {officeLocations.map((office) => (
+                  {offices.map((office) => (
                     <address
                       key={office.title}
                       className="
@@ -249,6 +276,41 @@ export default function ContactSection() {
                 </div>
               </div>
             </div>
+
+            {/* Working hours (admin: Page content → Contact) */}
+            {hours && (
+              <div className="flex items-start gap-4 lg:gap-6">
+                <div
+                  className="
+                    w-10 h-10 lg:w-12 lg:h-12 rounded-xl flex items-center justify-center shrink-0
+                    bg-purple-500/15 text-purple-600
+                    dark:bg-purple-600/20 dark:text-purple-400
+                  "
+                >
+                  <Clock size={20} className="lg:w-[22px] lg:h-[22px]" />
+                </div>
+                <div>
+                  <h4 className="text-gray-900 dark:text-white font-semibold text-base lg:text-lg">
+                    Working Hours
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm lg:text-base">{hours}</p>
+                </div>
+              </div>
+            )}
+
+            {/* Map (admin: Page content → Contact → Google Maps embed URL) */}
+            {mapUrl && (
+              <div className="overflow-hidden rounded-2xl border border-white/60 dark:border-white/10 shadow-sm">
+                <iframe
+                  src={mapUrl}
+                  title="Office location map"
+                  className="w-full h-64 border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+            )}
           </motion.div>
 
           {/* RIGHT FORM */}

@@ -4,6 +4,7 @@ import Marquee from "react-fast-marquee";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Box from "@/components/ui/box";
+import { mergeBySlug } from "@/lib/merge";
 
 /**
  * TestimonialsMarquee (updated card styling)
@@ -11,8 +12,9 @@ import Box from "@/components/ui/box";
  * - Kept marquee behavior, responsiveness and content identical.
  */
 
-const TestimonialsMarquee = () => {
-  const testimonials = [
+/** `items`: testimonials from the admin, shown first; built-in ones follow. */
+const TestimonialsMarquee = ({ items }) => {
+  const builtIn = [
     {
       id: 1,
       text: "ArtofQR modernized our lending platform using a modular Next.js architecture and automated compliance workflows. Release cycles improved from quarterly to bi-weekly without increasing team size.",
@@ -56,6 +58,8 @@ const TestimonialsMarquee = () => {
       rating: 5,
     },
   ];
+
+  const testimonials = mergeBySlug(items, builtIn, "author");
 
   // State to track if we're in mobile view
   const [isMobile, setIsMobile] = useState(false);
@@ -185,8 +189,11 @@ function TestimonialCard({ testimonial, isMobile }) {
                   boxShadow: "0 6px 20px rgba(99,102,241,0.12) inset",
                 }}
               >
-                {/* Placeholder initials (could be replaced with <Image> avatar) */}
-                <span className="text-gray-900 dark:text-white/90 font-semibold text-xs lg:text-sm">{testimonial.author.split(" ").map(n=>n[0]).slice(0,2).join("")}</span>
+                {testimonial.avatar ? (
+                  <img src={testimonial.avatar} alt={testimonial.author} className="w-full h-full rounded-full object-cover" />
+                ) : (
+                  <span className="text-gray-900 dark:text-white/90 font-semibold text-xs lg:text-sm">{String(testimonial.author || "").split(" ").map(n=>n[0]).slice(0,2).join("")}</span>
+                )}
               </div>
             </div>
           </div>

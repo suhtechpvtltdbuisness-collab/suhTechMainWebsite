@@ -17,7 +17,7 @@ const slideRight = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: "easeOut" } },
 };
 
-const pillars = [
+const builtInPillars = [
   {
     icon: Target,
     title: "Our Mission",
@@ -42,7 +42,15 @@ const whatWeDo = [
   { icon: PenTool, text: "Design, quality assurance & marketing services" },
 ];
 
-export default function AboutSuhTech() {
+/** Mission and vision come from the admin (Page content → About); empty → built-in text. */
+export default function AboutSuhTech({ about = {} }) {
+  const pillars = builtInPillars.map((p) =>
+    p.title === "Our Mission" && about.mission
+      ? { ...p, text: about.mission }
+      : p.title === "Our Vision" && about.vision
+        ? { ...p, text: about.vision }
+        : p
+  );
   return (
     <section className="relative w-full overflow-hidden py-16 md:py-24">
       {/* soft animated background glows */}

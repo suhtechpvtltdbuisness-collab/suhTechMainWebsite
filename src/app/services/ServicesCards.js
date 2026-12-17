@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { mergeBySlug } from "@/lib/merge";
+import { serviceIcon } from "@/lib/serviceIcons";
 import {
   ArrowUpRight,
   Code2,
@@ -16,7 +18,7 @@ import {
   LifeBuoy,
 } from "lucide-react";
 
-const services = [
+const builtInServiceCards = [
   {
     title: "Web Development",
     slug: "web-development",
@@ -89,14 +91,16 @@ const services = [
   },
 ];
 
-export default function ServicesCards() {
+/** `items`: services from the admin, shown first; built-in cards follow. */
+export default function ServicesCards({ items }) {
+  const services = mergeBySlug(items, builtInServiceCards);
   const [selectedIndex, setSelectedIndex] = useState(1);
 
   return (
     <section className="pb-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 cursor-pointer">
         {services.map((service, i) => {
-          const Icon = service.icon;
+          const Icon = serviceIcon(service);
           const isSelected = i === selectedIndex;
 
           return (

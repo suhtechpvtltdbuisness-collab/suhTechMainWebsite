@@ -3,6 +3,8 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { mergeBySlug } from '@/lib/merge';
+import { isRemoteImage } from '@/lib/image';
 
 const exampleImages = [
   '/images/Orga.png',
@@ -94,6 +96,7 @@ const ScrollingMockup = ({ image, title, fill }) => {
           src={image}
           alt={title}
           fill
+          unoptimized={isRemoteImage(image)}
           sizes='(max-width: 768px) 100vw, 33vw'
           className='object-cover object-center'
         />
@@ -114,6 +117,7 @@ const ScrollingMockup = ({ image, title, fill }) => {
           src={image}
           alt={title}
           fill
+          unoptimized={isRemoteImage(image)}
           sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
           className='object-cover object-top'
           priority
@@ -123,7 +127,9 @@ const ScrollingMockup = ({ image, title, fill }) => {
   );
 };
 
-export default function OurProjectsSection() {
+/** `items`: projects from the admin, shown first; built-in projects follow. */
+export default function OurProjectsSection({ items }) {
+  const projects = mergeBySlug(items, ourProjects);
   const router = useRouter();
 
   const fadeIn = {
@@ -160,7 +166,7 @@ export default function OurProjectsSection() {
 
         {/* GRID */}
         <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 px-4'>
-          {ourProjects.map((study, idx) => (
+          {projects.map((study, idx) => (
             <motion.article
               key={study.title + idx}
               className='rounded-2xl bg-white dark:bg-gray-900 shadow-md dark:shadow-none overflow-hidden cursor-pointer'

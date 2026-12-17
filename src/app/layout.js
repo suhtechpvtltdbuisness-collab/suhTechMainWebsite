@@ -2,6 +2,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import Script from "next/script";
 import MetaPixel from "@/components/MetaPixel";
 import "./globals.css";
+import { SiteDataProvider } from "@/components/SiteDataProvider";
+import { getPageContent, getSettings } from "@/lib/suhApi";
 
 export const metadata = {
   metadataBase: new URL('https://www.suhtech.top'),
@@ -189,7 +191,14 @@ export const metadata = {
   category: "Technology",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  // Admin-managed site data for the NavBar and Footer (falls back to built-in content).
+  const [settings, contact, navigation] = await Promise.all([
+    getSettings(),
+    getPageContent("contact"),
+    getPageContent("navigation"),
+  ]);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -314,7 +323,9 @@ export default function RootLayout({ children }) {
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <SiteDataProvider value={{ settings, contact, navigation }}>
+            {children}
+          </SiteDataProvider>
         </ThemeProvider>
       </body>
     </html>

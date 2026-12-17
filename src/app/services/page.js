@@ -3,8 +3,12 @@ import NavBar from "../components/NavBar";
 import ServicesBanner from "./ServicesBanner";
 import ServicesCards from "./ServicesCards";
 import ServicesHero from "./ServicesHero";
+import { getList, mapServiceCard } from "@/lib/suhApi";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const revalidate = 60; // keep in step with REVALIDATE in lib/suhApi
+
+const baseMetadata = {
   title: "IT Services - Website Development & DevOps Solutions | SUH Tech",
   description:
     "Comprehensive IT services across India - Website Development, Mobile Apps, Cloud & DevOps, AI Automation, Cybersecurity, and IT Consulting. Serving Mumbai, Bangalore, Delhi, Hyderabad, Chennai, Pune & 20+ cities. 500+ successful projects delivered.",
@@ -41,7 +45,13 @@ export const metadata = {
   },
 };
 
-export default function ServicesPage() {
+/** Page content → SEO → Services (admin) overrides the built-in metadata. */
+export async function generateMetadata() {
+  return pageMetadata("services", baseMetadata);
+}
+
+export default async function ServicesPage() {
+  const services = (await getList("services")).map(mapServiceCard);
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <NavBar />
@@ -62,7 +72,7 @@ export default function ServicesPage() {
 
       {/* Cards */}
       <section className="pt-12 sm:pt-16 md:pt-20 lg:pt-24">
-        <ServicesCards />
+        <ServicesCards items={services} />
       </section>
 
       {/* Banner */}

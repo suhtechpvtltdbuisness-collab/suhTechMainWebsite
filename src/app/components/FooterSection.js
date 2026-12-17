@@ -10,7 +10,9 @@ import {
   Youtube,
   MessageSquare,
   Mail,
+  Twitter,
 } from "lucide-react";
+import { useSiteData } from "@/components/SiteDataProvider";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
@@ -61,6 +63,10 @@ const SubscriptionTooltip = ({ message, type, show }) => {
   );
 };
 
+/** Only the non-empty string values of an object. */
+const pickFilled = (obj) =>
+  Object.fromEntries(Object.entries(obj || {}).filter(([, v]) => typeof v === "string" && v.trim()));
+
 function FooterSection() {
   const [email, setEmail] = useState("");
   const [subscriptionStatus, setSubscriptionStatus] = useState({
@@ -71,6 +77,10 @@ function FooterSection() {
   const [showTooltip, setShowTooltip] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { theme, resolvedTheme } = useTheme();
+  // Admin: Page content → Contact & footer, and Settings → Social links.
+  const { settings, contact } = useSiteData();
+  const footer = contact?.footer || {};
+  const adminSocial = { ...(contact?.social || {}), ...pickFilled(settings?.social) };
 
   useEffect(() => {
     setMounted(true);
@@ -92,7 +102,7 @@ function FooterSection() {
     }
   }, [subscriptionStatus]);
 
-  const socialLinks = [
+  const builtInSocialLinks = [
     {
       icon: <Instagram size={20} />,
       label: "Instagram",
@@ -118,6 +128,12 @@ function FooterSection() {
       label: "Quora",
       href: "https://www.quora.com/profile/Suhtech-Pvtltd-Buisness",
     },
+  ];
+
+  // Admin URLs replace the built-in ones; X/Twitter shows only when set.
+  const socialLinks = [
+    ...builtInSocialLinks.map((l) => ({ ...l, href: adminSocial[l.label.toLowerCase()] || l.href })),
+    ...(adminSocial.twitter ? [{ icon: <Twitter size={20} />, label: "X", href: adminSocial.twitter }] : []),
   ];
 
   const footerLinks = [
@@ -163,15 +179,22 @@ function FooterSection() {
 
     setIsLoading(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 800));
+      // Saved to the admin's Newsletter subscribers via the SUH Tech API.
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.error || data.message);
       setSubscriptionStatus({
-        message: "Successfully subscribed to our newsletter!",
+        message: data.message || "Successfully subscribed to our newsletter!",
         type: "success",
       });
       setEmail("");
     } catch (error) {
       setSubscriptionStatus({
-        message: "Failed to connect. Please try again.",
+        message: error.message || "Failed to connect. Please try again.",
         type: "error",
       });
     } finally {
@@ -203,9 +226,13 @@ function FooterSection() {
               )}
             </Link>
             <p className="text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 leading-relaxed text-sm sm:text-base max-w-md md:mx-auto lg:mx-0 md:text-center lg:text-left">
-              We are an end-to-end IT services and product engineering studio
-              helping fintech, SaaS, health, and commerce teams launch secure,
-              SEO-friendly digital experiences.
+              {footer.about || (
+                <>
+                  We are an end-to-end IT services and product engineering studio
+                  helping fintech, SaaS, health, and commerce teams launch secure,
+                  SEO-friendly digital experiences.
+                </>
+              )}
             </p>
             <div className="flex flex-wrap gap-3 md:justify-center lg:justify-start">
               {socialLinks.map((social, index) => (
@@ -293,8 +320,12 @@ function FooterSection() {
         <div className="border-t border-gray-200 dark:border-gray-800 pt-4 sm:pt-6 pb-3 sm:pb-4">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
             <p className="text-center sm:text-left">
-              © {new Date().getFullYear()} Suh Tech Private Limited. All rights
-              reserved.
+              {footer.copyright || (
+                <>
+                  © {new Date().getFullYear()} Suh Tech Private Limited. All rights
+                  reserved.
+                </>
+              )}
             </p>
             <div className="flex gap-3 sm:gap-6">
               <Link

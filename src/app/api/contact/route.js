@@ -1,3 +1,4 @@
+import { SUH_API_URL } from "@/lib/suhApi";
 import { NextResponse } from "next/server";
 import { corsHeaders, handleCORS } from "@/lib/cors";
 import { getContactConfig } from "@/lib/contactConfig";
@@ -10,6 +11,23 @@ export async function OPTIONS() {
     status: 200,
     headers: corsHeaders(),
   });
+}
+
+/** Saves the enquiry in the SUH Tech API, where it shows in the admin's Leads. */
+async function submitToSuhApi(payload) {
+  const response = await fetch(`${SUH_API_URL}/public/contact`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...payload, subject: "Website contact form" }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data?.success === false) {
+    const details = data?.errors?.map((e) => e.message).join(", ");
+    const error = new Error(details || data?.message || `SUH API HTTP ${response.status}`);
+    error.validation = response.status === 422 || response.status === 400;
+    throw error;
+  }
+  return data?.data || payload;
 }
 
 async function submitViaBackend(backendApiUrl, payload) {
@@ -58,7 +76,21 @@ export async function POST(request) {
     let contact = null;
     let emailed = false;
 
-    // Preferred path: backend already has DATABASE_URL + SMTP configured.
+    // Preferred path: the SUH Tech API (admin panel → Leads).
+    try {
+      contact = await submitToSuhApi(payload);
+      return NextResponse.json(
+        { success: true, message: "Contact form submitted successfully", contact },
+        { headers: corsHeaders() },
+      );
+    } catch (error) {
+      if (error.validation) {
+        return NextResponse.json({ error: error.message }, { status: 400, headers: corsHeaders() });
+      }
+      errors.push(`suh-api: ${error.message}`);
+    }
+
+    // Fallback: the older contact backend.
     try {
       contact = await submitViaBackend(backendApiUrl, payload);
       emailed = true;

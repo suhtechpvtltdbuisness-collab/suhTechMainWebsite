@@ -15,8 +15,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { mergeBySlug } from "@/lib/merge";
+import { serviceIcon } from "@/lib/serviceIcons";
 
-const services = [
+const builtInServices = [
   {
     title: "Web Development",
     description:
@@ -89,7 +91,12 @@ const services = [
   },
 ];
 
-export default function ServicesSection() {
+/**
+ * `items`: services from the admin, shown first; built-in services follow.
+ * `section`: heading text from Page content → Home → Services section.
+ */
+export default function ServicesSection({ items, section = {} }) {
+  const services = mergeBySlug(items, builtInServices);
   const [showAll, setShowAll] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(1); // Mobile Apps
 
@@ -118,15 +125,15 @@ export default function ServicesSection() {
         >
           <div>
             <p className="uppercase text-xs tracking-[0.4em] text-blue-500 mb-3">
-              Services
+              {section.eyebrow || "Services"}
             </p>
             <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent">
-              From Discovery to Scale
+              {section.heading || "From Discovery to Scale"}
             </h2>
           </div>
 
           <p className="text-lg text-gray-600 max-w-lg">
-            Dedicated pods keep design, engineering, DevOps, and growth in sync.
+            {section.subheading || "Dedicated pods keep design, engineering, DevOps, and growth in sync."}
           </p>
         </motion.div>
 
@@ -138,7 +145,7 @@ export default function ServicesSection() {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10 cursor-pointer"
         >
           {visibleServices.map((service, i) => {
-            const Icon = service.icon;
+            const Icon = serviceIcon(service);
             const isSelected = i === selectedIndex;
 
             return (

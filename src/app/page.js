@@ -6,9 +6,21 @@ import HeroSection from "./components/HeroSection";
 import NavBar from "./components/NavBar";
 import StatsSection from "./components/StatsSection";
 import WhyChooseUsSection from "./components/WhyChooseUs";
+import { pageMetadata } from "@/lib/seo";
+import {
+  assetUrl,
+  getList,
+  getPageContent,
+  mapFaq,
+  mapServiceCard,
+  mapTestimonial,
+} from "@/lib/suhApi";
+
+// Admin changes show on the home page within a minute.
+export const revalidate = 60;
 
 
-export const metadata = {
+const baseMetadata = {
   title: "Web App Development & DevOps Services | SUH Tech Private Limited",
   description:
     "India's #1 Website Development Company serving Mumbai, Bangalore, Delhi, Hyderabad, Chennai, Pune & 20+ cities. Expert web application development, DevOps automation, cloud infrastructure, and digital transformation. 500+ successful projects. Get free consultation today!",
@@ -121,7 +133,59 @@ const ProjectModal = dynamic(() => import("./components/ProjectModal"));
 
 const Project = dynamic(() => import("./components/Project"));
 
-export default function Home() {
+/** Page content → SEO → Home (admin) overrides the built-in title/description. */
+export async function generateMetadata() {
+  return pageMetadata("home", baseMetadata);
+}
+
+/** Hero: an active "home" Hero Banner wins, then Page content → Home → Hero. */
+function buildHero(banner, cms) {
+  if (banner) {
+    return {
+      hero: {
+        badge: banner.badge,
+        headline: banner.title,
+        subheadline: banner.subtitle,
+        primaryCta: banner.primaryCta?.label,
+        primaryHref: banner.primaryCta?.url,
+        secondaryCta: banner.secondaryCta?.label,
+        secondaryHref: banner.secondaryCta?.url,
+        image: assetUrl(banner.image),
+      },
+      stats: banner.stats?.length ? banner.stats : cms?.heroStats,
+    };
+  }
+  return { hero: cms?.hero ? { ...cms.hero, image: assetUrl(cms.hero.image) } : {}, stats: cms?.heroStats };
+}
+
+/** Featured project: a portfolio project marked Featured wins, then Page content → Home. */
+function buildFeatured(project, cms) {
+  if (project) {
+    return {
+      ...(cms?.eyebrow ? { eyebrow: cms.eyebrow } : {}),
+      title: project.title,
+      description: project.description,
+      href: `/portfolio/${project.slug}`,
+      image: assetUrl(project.thumbnail || project.images?.[0]),
+      metrics: project.metrics,
+    };
+  }
+  return cms ? { ...cms, image: assetUrl(cms.image) } : {};
+}
+
+export default async function Home() {
+  const [content, heroes, services, portfolio, testimonials, faqs] = await Promise.all([
+    getPageContent("home"),
+    getList("heroes"),
+    getList("services"),
+    getList("portfolio"),
+    getList("testimonials"),
+    getList("faqs"),
+  ]);
+  const banner = heroes.find((h) => !h.placement || h.placement === "home");
+  const { hero, stats } = buildHero(banner, content);
+  const featured = buildFeatured(portfolio.find((p) => p.isFeatured), content?.featured);
+
   return (
     <main className="bg-white dark:bg-black selection:bg-purple-500/30">
       <ProjectModal />
@@ -129,19 +193,19 @@ export default function Home() {
 
       {/* Hero & Stats */}
       <div className="pt-20">
-        <HeroSection />
-        <StatsSection />
+        <HeroSection hero={hero} />
+        <StatsSection items={stats} />
       </div>
 
       {/* Main Content with Consistent Spacing */}
       <div className="space-y-12 md:space-y-16 lg:space-y-20 px-4 md:px-6 lg:px-8 pb-8 md:pb-12">
-        <AboutUsSection />
+        <AboutUsSection about={content?.about} stats={content?.aboutStats} />
 
-        <ServicesSection />
+        <ServicesSection items={services.map(mapServiceCard)} section={content?.servicesSection} />
 
-        <Project />
+        <Project featured={featured} />
 
-        <Ecosystem />
+        <Ecosystem content={content?.tech} />
 
         {/* Portfolio CTA */}
         <section className="relative py-12 md:py-16 lg:py-20 overflow-hidden rounded-3xl bg-gray-900 text-white">
@@ -163,13 +227,13 @@ export default function Home() {
           </div>
         </section>
 
-        <ProcessSection />
+        <ProcessSection content={content?.process} />
 
-        <PricingSection />
+        <PricingSection content={content?.pricing} />
 
         <IndustriesSection />
 
-        <TestimonialsPage />
+        <TestimonialsPage items={testimonials.map(mapTestimonial)} />
 
         <WhyChooseUsSection />
 
@@ -297,7 +361,7 @@ export default function Home() {
           <ContactFormSection />
         </section>
 
-        <FAQSection />
+        <FAQSection items={faqs.map(mapFaq)} />
       </div>
 
       {/* Footer moved outside main content container */}

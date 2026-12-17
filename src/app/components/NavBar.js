@@ -1,6 +1,7 @@
 "use client";
 
 import ModeToggle from "@/components/ModeToggle";
+import { useSiteData } from "@/components/SiteDataProvider";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -18,6 +19,8 @@ function NavBar() {
   const router = useRouter();
   const pathname = usePathname();
   const { theme, resolvedTheme } = useTheme();
+  // Page content → Navigation (admin); empty fields keep the built-in menu.
+  const nav = useSiteData().navigation || {};
 
   useEffect(() => {
     setMounted(true);
@@ -50,7 +53,7 @@ function NavBar() {
 
   const toggleMenu = () => setMenu(!menu);
 
-  const navItems = [
+  const builtInNavItems = [
     { name: "About Us", href: "/industries" },
     { name: "Services", href: "/services" },
     { name: "Portfolio", href: "/portfolio" },
@@ -58,13 +61,22 @@ function NavBar() {
     { name: "Careers", href: "/careers" },
 
   ];
+  const adminLinks = (nav.links || []).filter((l) => l?.label && l?.href);
+  const navItems = adminLinks.length
+    ? adminLinks.map((l) => ({ name: l.label, href: l.href }))
+    : builtInNavItems;
+
+  const go = (href) => (/^https?:\/\//.test(href) ? window.open(href, "_blank", "noopener") : router.push(href));
+  const ctaLabel = nav.ctaLabel || "Let's Connect";
+  const demoLabel = nav.demoLabel || "Book Demo";
+  const goCta = () => go(nav.ctaHref || "/contact");
 
   const handleNavItemClick = (item) => {
     if (menu) setMenu(false);
-    router.push(item.href);
+    go(item.href);
   };
 
-  const handleButtonClick = () => router.push("/contact");
+  const handleButtonClick = () => go(nav.demoHref || "/contact");
 
   return (
     <>
@@ -117,10 +129,10 @@ function NavBar() {
               <div className="hidden xl:flex items-center gap-3">
                 <ModeToggle />
                 <button
-                  onClick={() => router.push("/contact")}
+                  onClick={goCta}
                   className="px-5 py-2.5 text-sm rounded-full border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  Let's Connect
+                  {ctaLabel}
                 </button>
                 <button
                   onClick={handleButtonClick}
@@ -128,7 +140,7 @@ function NavBar() {
                 >
                   <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <span className="relative flex items-center gap-2 group-hover:text-black transition-colors">
-                    Book Demo <ArrowRight className="w-4 h-4" />
+                    {demoLabel} <ArrowRight className="w-4 h-4" />
                   </span>
                 </button>
               </div>
@@ -170,20 +182,20 @@ function NavBar() {
               <button
                 onClick={() => {
                   setMenu(false);
-                  router.push("/contact");
+                  goCta();
                 }}
                 className="mt-4 w-full py-4 rounded-xl border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white font-bold text-lg flex items-center justify-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer"
               >
-                Let's Connect
+                {ctaLabel}
               </button>
               <button
                 onClick={handleButtonClick}
                 className="group relative w-full py-4 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden cursor-pointer"
-                aria-label="Book Demo"
+                aria-label={demoLabel}
               >
                 <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <span className="relative flex items-center justify-center gap-2 group-hover:text-black transition-colors">
-                  Book Demo <ArrowRight size={20} />
+                  {demoLabel} <ArrowRight size={20} />
                 </span>
               </button>
             </div>

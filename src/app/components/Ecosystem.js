@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { Cloud, Code, Database, Globe, Lock, Server, Smartphone, Zap } from "lucide-react";
 
-const techCategories = [
+const builtInCategories = [
   {
     name: "Frontend",
     icon: Code,
@@ -49,7 +49,18 @@ const techCategories = [
   }
 ];
 
-export default function Ecosystem() {
+/**
+ * `content` comes from Page content → Home → Technology stack (admin). The
+ * diagram is laid out for six groups, so admin groups fill those six slots
+ * (name + technologies); icons, colours and positions stay as designed.
+ */
+export default function Ecosystem({ content = {} }) {
+  const techCategories = builtInCategories.map((slot, i) => {
+    const g = content.groups?.[i];
+    if (!g?.name) return slot;
+    const technologies = String(g.items || "").split(",").map((t) => t.trim()).filter(Boolean);
+    return { ...slot, name: g.name, technologies: technologies.length ? technologies : slot.technologies };
+  });
   const router = useRouter();
 
   return (
@@ -98,7 +109,7 @@ export default function Ecosystem() {
             transition={{ duration: 0.6, type: "spring", stiffness: 100 }}
             className="text-blue-500 dark:text-blue-400 text-sm tracking-widest uppercase mb-4"
           >
-            Technology Stack
+            {content.eyebrow || "Technology Stack"}
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, scale: 0.9 }}
@@ -108,7 +119,7 @@ export default function Ecosystem() {
             className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-blue-300 leading-tight"
             style={{ lineHeight: '1.1' }}
           >
-            Our Tech Ecosystem
+            {content.heading || "Our Tech Ecosystem"}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -117,7 +128,7 @@ export default function Ecosystem() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-4 md:mt-6 text-gray-600 dark:text-gray-400 text-base md:text-lg max-w-2xl mx-auto px-4"
           >
-            Cutting-edge technologies powering scalable, secure, and innovative solutions
+            {content.subheading || "Cutting-edge technologies powering scalable, secure, and innovative solutions"}
           </motion.p>
         </div>
 
