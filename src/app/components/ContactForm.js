@@ -10,7 +10,7 @@ const DEFAULT_HEADING = "Got questions? We're always here to help";
 const filled = (v) => (typeof v === "string" && v.trim() ? v.trim() : "");
 
 export default function ContactSection() {
-  // Admin: Page content → Other sections → Offices (any number of addresses).
+  // Admin: Page content → Other sections → Office addresses (any number of addresses).
   const offices = useSection("offices").items.map((o) => ({ ...o, address: String(o.address || "").split("\n").filter(Boolean) }));
   // Admin: Settings → Contact (phone/email) wins, then Page content → Contact.
   const { settings, contact: page } = useSiteData();
