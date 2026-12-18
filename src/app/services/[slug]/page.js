@@ -5,6 +5,7 @@ import FooterSection from "../../components/FooterSection";
 import NavBar from "../../components/NavBar";
 import WhyChooseUsSection from "./WhyChooseUsSection";
 import { getBySlug, getList, mapServiceDetail, seoMetadata } from "@/lib/suhApi";
+import { isImported } from "@/lib/merge";
 
 export const revalidate = 60;
 
@@ -12,6 +13,8 @@ export const revalidate = 60;
 async function loadService(slug) {
   const fromApi = await getBySlug("services", slug);
   if (fromApi) return { ...mapServiceDetail(fromApi), fromApi: true };
+  // Built-in pages stop being served once the admin has taken over this list.
+  if (isImported(await getList("services"), Object.keys(serviceCatalog))) return null;
   return serviceCatalog[slug] || null;
 }
 

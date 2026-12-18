@@ -91,26 +91,31 @@ export { mergeBySlug } from "./merge";
 /* ---------- Mappers: API records -> the shapes the site's components use ---------- */
 
 export const mapPortfolioCard = (p) => ({
-  title: p.title,
-  subtitle: p.description || p.client || "",
+  title: p.cardTitle || p.title,
+  subtitle: p.subtitle || p.description || p.client || "",
   image: assetUrl(p.thumbnail || p.images?.[0]) || "/images/Rectangle_Web_Development.svg",
   slug: p.slug,
   year: [p.category, p.completedOn ? new Date(p.completedOn).getFullYear() : ""].filter(Boolean).join(" · "),
-  fill: true,
+  fill: p.cardFill ?? true,
   fromApi: true,
 });
+
+const hasBlock = (b) => Boolean(b?.title || b?.description || b?.points?.length);
 
 export const mapPortfolioDetail = (p) => ({
   title: p.title,
   description: p.description || "",
-  heroImage: assetUrl(p.thumbnail || p.images?.[0]),
-  imageFit: "cover",
+  heroImage: assetUrl(p.heroImage || p.thumbnail || p.images?.[0]),
+  heroBg: p.heroBg,
+  imageFit: p.imageFit || "cover",
+  challenge: hasBlock(p.challenge) ? p.challenge : null,
+  solution: hasBlock(p.solution) ? p.solution : null,
   client: p.client,
   category: p.category,
   technologies: p.technologies || [],
   gallery: (p.images || []).map(assetUrl).filter(Boolean),
   impact: (p.metrics || []).map((m) => ({ value: m.value, description: m.label })),
-  primaryCta: p.projectUrl ? "View Project" : null,
+  primaryCta: p.primaryCta || (p.projectUrl ? "View Project" : null),
   primaryLink: p.projectUrl,
   seo: p.seo,
 });
@@ -118,8 +123,8 @@ export const mapPortfolioDetail = (p) => ({
 export const mapServiceCard = (s) => ({
   title: s.title,
   slug: s.slug,
-  description: s.shortDescription || s.overview || "",
-  summary: s.shortDescription || s.overview || "",
+  description: s.cardDescription || s.shortDescription || s.overview || "",
+  summary: s.listSummary || s.shortDescription || s.overview || "",
   iconName: s.icon,
   fromApi: true,
 });
@@ -131,12 +136,14 @@ export const mapServiceDetail = (s) => ({
   image: assetUrl(s.image),
   outcomes: s.outcomes || [],
   technologies: s.technologies || [],
-  process: (s.process || []).map((p) => (p.description ? `${p.title}: ${p.description}` : p.title)),
-  featureHeading: "What You Get",
-  featureDescription: s.shortDescription || "",
-  pricingHeading: s.pricing?.length ? `Pricing For ${s.title}` : "",
-  pricingDescription: "",
-  pricing: (s.pricing || []).map((line) => ({ title: line, features: [] })),
+  process: (s.showProcess === false ? [] : s.process || []).map((p) => (p.description ? `${p.title}: ${p.description}` : p.title)),
+  featureHeading: s.featureHeading || "What You Get",
+  featureDescription: s.featureDescription || s.shortDescription || "",
+  pricingHeading: s.pricingHeading || (s.pricing?.length || s.packages?.length ? `Pricing For ${s.title}` : ""),
+  pricingDescription: s.pricingDescription || "",
+  pricing: s.packages?.length
+    ? s.packages.map((p) => ({ ...p, features: p.features || [] }))
+    : (s.pricing || []).map((line) => ({ title: line, features: [] })),
   faqs: (s.faqs || []).map((f) => ({ q: f.question, a: f.answer })),
   seo: s.seo,
 });

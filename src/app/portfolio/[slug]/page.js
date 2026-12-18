@@ -5,6 +5,7 @@ import NavBar from '../../components/NavBar';
 import FooterSection from '../../components/FooterSection';
 import Image from 'next/image';
 import { getBySlug, getList, mapPortfolioDetail, seoMetadata } from '@/lib/suhApi';
+import { isImported } from "@/lib/merge";
 import { isRemoteImage } from '@/lib/image';
 
 export const revalidate = 60;
@@ -13,6 +14,8 @@ export const revalidate = 60;
 async function loadProject(slug) {
   const fromApi = await getBySlug('portfolio', slug);
   if (fromApi) return mapPortfolioDetail(fromApi);
+  // Built-in pages stop being served once the admin has taken over this list.
+  if (isImported(await getList("portfolio"), Object.keys(projectCatalog))) return null;
   return projectCatalog[slug] || null;
 }
 
