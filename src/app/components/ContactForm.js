@@ -10,16 +10,13 @@ const DEFAULT_HEADING = "Got questions? We're always here to help";
 const filled = (v) => (typeof v === "string" && v.trim() ? v.trim() : "");
 
 export default function ContactSection() {
-  const officeLocations = useSection("offices").items.map((o) => ({ ...o, address: String(o.address || "").split("\n").filter(Boolean) }));
-  // Admin: Settings → Contact (phone/email/address) wins, then Page content → Contact.
+  // Admin: Page content → Other sections → Offices (any number of addresses).
+  const offices = useSection("offices").items.map((o) => ({ ...o, address: String(o.address || "").split("\n").filter(Boolean) }));
+  // Admin: Settings → Contact (phone/email) wins, then Page content → Contact.
   const { settings, contact: page } = useSiteData();
   const cms = page || {};
   const phone = filled(settings?.contact?.phone) || filled(cms.phone) || "8178939033";
   const supportEmail = filled(settings?.contact?.email) || filled(cms.email) || "reply@suhtech.in";
-  const adminAddress = filled(settings?.contact?.address) || filled(cms.address);
-  const offices = adminAddress
-    ? [{ region: "India", title: "Office", company: settings?.siteName || "SUH TECH Private Limited", address: adminAddress.split(/\n/).map((l) => l.trim()).filter(Boolean) }]
-    : officeLocations;
   const hours = filled(cms.hours);
   // Only Google Maps embed links are shown in the map frame.
   const mapUrl = /^https:\/\/(www\.)?google\.[a-z.]+\/maps\/embed/.test(filled(cms.mapUrl)) ? filled(cms.mapUrl) : "";
