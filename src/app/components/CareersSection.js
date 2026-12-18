@@ -3,9 +3,12 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { Briefcase, Handshake, Gift, Users, TrendingUp, ArrowRight } from "lucide-react";
+import { useSection } from "@/components/SiteDataProvider";
+import { rich } from "@/components/rich";
 
 /** `items`: open jobs from the admin (Website → Jobs), loaded on the server. */
 const CareersSection = ({ items }) => {
+  const content = useSection("careers");
   const openings = (items || []).filter((job) => job.isActive !== false);
 
   return (
@@ -21,21 +24,20 @@ const CareersSection = ({ items }) => {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-200 dark:border-purple-800/60 bg-purple-50/50 dark:bg-purple-950/25 mb-6 shadow-sm">
               <span className="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
-                Internship Opportunities
+                {content.badge}
               </span>
             </div>
 
             {/* Heading */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 dark:text-white leading-[1.15] mb-6 font-custom">
-              Launch Your Career with <br />
-              Top Internships, PPOs & <br />
-              <span className="text-[#6236FF] dark:text-[#a855f7]">Exclusive Rewards!</span>
+              {content.headingLine1} <br />
+              {content.headingLine2} <br />
+              <span className="text-[#6236FF] dark:text-[#a855f7]">{content.headingHighlight}</span>
             </h1>
 
             {/* Paragraph */}
             <p className="text-gray-600 dark:text-gray-300 text-base md:text-lg mb-8 max-w-2xl leading-relaxed">
-              PPO is just 1 step away from clicking <span className="font-bold text-[#6236FF] dark:text-[#a855f7]">hack2Skill.</span>{" "}
-              Showcase your skills, complete with top talent, and get noticed by leading companies.
+              {rich(content.text, "font-bold text-[#6236FF] dark:text-[#a855f7]")}
             </p>
 
             {/* Features Row */}
@@ -46,10 +48,10 @@ const CareersSection = ({ items }) => {
                   <Briefcase size={20} className="stroke-[1.75]" />
                 </div>
                 <h4 className="font-semibold text-gray-900 dark:text-white text-xs md:text-sm mb-1">
-                  Internship Opportunities
+                  {content.features[0]?.title}
                 </h4>
                 <p className="text-[11px] md:text-xs text-gray-500 dark:text-gray-400 leading-normal max-w-[140px]">
-                  Work on real projects and gain experience.
+                  {content.features[0]?.text}
                 </p>
               </div>
 
@@ -59,10 +61,10 @@ const CareersSection = ({ items }) => {
                   <Handshake size={20} className="stroke-[1.75]" />
                 </div>
                 <h4 className="font-semibold text-gray-900 dark:text-white text-xs md:text-sm mb-1">
-                  PPO for Top Performers
+                  {content.features[1]?.title}
                 </h4>
                 <p className="text-[11px] md:text-xs text-gray-500 dark:text-gray-400 leading-normal max-w-[140px]">
-                  Top talent gets a chance to earn Pre-Placement Offers.
+                  {content.features[1]?.text}
                 </p>
               </div>
 
@@ -72,10 +74,10 @@ const CareersSection = ({ items }) => {
                   <Gift size={20} className="stroke-[1.75]" />
                 </div>
                 <h4 className="font-semibold text-gray-900 dark:text-white text-xs md:text-sm mb-1">
-                  Exciting Rewards
+                  {content.features[2]?.title}
                 </h4>
                 <p className="text-[11px] md:text-xs text-gray-500 dark:text-gray-400 leading-normal max-w-[140px]">
-                  Win amazing rewards and recognition of your skills.
+                  {content.features[2]?.text}
                 </p>
               </div>
 
@@ -85,10 +87,10 @@ const CareersSection = ({ items }) => {
                   <Users size={20} className="stroke-[1.75]" />
                 </div>
                 <h4 className="font-semibold text-gray-900 dark:text-white text-xs md:text-sm mb-1">
-                  Nationwide Competition
+                  {content.features[3]?.title}
                 </h4>
                 <p className="text-[11px] md:text-xs text-gray-500 dark:text-gray-400 leading-normal max-w-[140px]">
-                  Compete with talented participants from across India.
+                  {content.features[3]?.text}
                 </p>
               </div>
             </div>
@@ -98,13 +100,13 @@ const CareersSection = ({ items }) => {
               <button
                 onClick={() =>
                   window.open(
-                    "mailto:hr@suhtech.top?subject=Internship Application",
+                    `mailto:${content.applyEmail}?subject=Internship Application`,
                     "_self"
                   )
                 }
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-semibold text-sm transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 cursor-pointer animate-none"
               >
-                Register Now & Get Started <ArrowRight size={16} />
+                {content.buttonLabel} <ArrowRight size={16} />
               </button>
 
               <div className="flex items-center">
@@ -137,10 +139,10 @@ const CareersSection = ({ items }) => {
                 </div>
                 <div className="flex flex-col items-start ml-3 text-left">
                   <span className="font-bold text-gray-900 dark:text-white text-sm">
-                    2K+ Students
+                    {content.studentsValue}
                   </span>
                   <span className="text-xs text-gray-500 dark:text-gray-400">
-                    Already Enrolled
+                    {content.studentsText}
                   </span>
                 </div>
               </div>
@@ -155,7 +157,7 @@ const CareersSection = ({ items }) => {
             {/* Main Graphic Wrapper */}
             <div className="relative w-full aspect-[4/3] sm:aspect-[1.2] lg:aspect-[1.1] select-none">
               <Image
-                src="/images/careers_student.png"
+                src={content.image}
                 alt="Student workspace illustration"
                 fill
                 priority
@@ -175,10 +177,10 @@ const CareersSection = ({ items }) => {
                 </div>
                 <div className="flex flex-col text-left">
                   <span className="font-bold text-gray-900 dark:text-white text-[13px] sm:text-[14px] leading-tight font-custom">
-                    Unlock Career
+                    {content.cardTitle}
                   </span>
                   <span className="text-[11px] sm:text-[12px] text-gray-500 dark:text-gray-400 leading-tight">
-                    Opportunities
+                    {content.cardText}
                   </span>
                 </div>
               </motion.div>
@@ -193,10 +195,10 @@ const CareersSection = ({ items }) => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-gray-900 dark:text-white font-custom">
-                Open Positions
+                {content.openingsHeading}
               </h2>
               <p className="text-gray-600 dark:text-gray-300 text-sm md:text-base mt-2 max-w-2xl mx-auto">
-                Want to make an impact? Check out our active vacancies below.
+                {content.openingsText}
               </p>
             </div>
 
@@ -231,7 +233,7 @@ const CareersSection = ({ items }) => {
                   <button
                     onClick={() =>
                       window.open(
-                        `mailto:${job.applyEmail || "hr@suhtech.top"}?subject=${encodeURIComponent(`Application for ${job.title}`)}`,
+                        `mailto:${job.applyEmail || content.applyEmail}?subject=${encodeURIComponent(`Application for ${job.title}`)}`,
                         "_self"
                       )
                     }

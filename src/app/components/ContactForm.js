@@ -4,52 +4,13 @@ import axios from "axios";
 import { motion } from "framer-motion";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useRef, useState } from "react";
-import { useSiteData } from "@/components/SiteDataProvider";
-
-const officeLocations = [
-  {
-    region: "India",
-    title: "Greater Noida Office",
-    company: "SUH TECH Private Limited",
-    address: [
-      "8th Floor, Alpha-2, ITHUMS Galleria, Unit No-40",
-      "Greater Noida, Uttar Pradesh 201310, India",
-    ],
-  },
-  {
-    region: "India",
-    title: "Growth & Innovation Hub",
-    address: [
-      "Tower A, Global Technology Park",
-      "Marathahalli Outer Ring Road, Varthur Hobli",
-      "Bengaluru, Karnataka, India",
-    ],
-  },
-  {
-    region: "Singapore",
-    title: "Global Business & Innovation Centre",
-    company: "SUH TECH Private Limited",
-    address: [
-      "10 Pasir Panjang Road",
-      "#13-011, Mapletree Business City",
-      "Singapore 117438",
-    ],
-  },
-  {
-    region: "Australia",
-    title: "Overseas Delivery & Outsourcing Centre",
-    address: [
-      "Level 9, Suite 9.01",
-      "580 George Street",
-      "Sydney, NSW 2000, Australia",
-    ],
-  },
-];
+import { useSection, useSiteData } from "@/components/SiteDataProvider";
 
 const DEFAULT_HEADING = "Got questions? We're always here to help";
 const filled = (v) => (typeof v === "string" && v.trim() ? v.trim() : "");
 
 export default function ContactSection() {
+  const officeLocations = useSection("offices").items.map((o) => ({ ...o, address: String(o.address || "").split("\n").filter(Boolean) }));
   // Admin: Settings → Contact (phone/email/address) wins, then Page content → Contact.
   const { settings, contact: page } = useSiteData();
   const cms = page || {};

@@ -9,39 +9,9 @@ import {
   ShoppingBag,
   Truck,
 } from "lucide-react";
+import { useSection } from "@/components/SiteDataProvider";
 
-const industries = [
-  {
-    name: "FinTech",
-    detail: "Payments, Lending, Wealth, Compliance.",
-    icon: CreditCard,
-  },
-  {
-    name: "EdTech",
-    detail: "LMS, Cohort Platforms, Content Marketplaces, Compliance.",
-    icon: GraduationCap,
-  },
-  {
-    name: "E-commerce",
-    detail: "Payments, Lending, Wealth, Compliance.",
-    icon: ShoppingBag,
-  },
-  {
-    name: "Healthcare",
-    detail: "HIPAA Portals, Telehealth,",
-    icon: Heart,
-  },
-  {
-    name: "Real Estate",
-    detail: "PropTech, CRMs, 3D Tours, Broker Ops.",
-    icon: Home,
-  },
-  {
-    name: "Logistics",
-    detail: "Fleet Tracking, WMS, Route Optimization, Compliance.",
-    icon: Truck,
-  },
-];
+const ICONS = { CreditCard, GraduationCap, Heart, Home, ShoppingBag, Truck };
 
 const cardVariants = {
   hidden: { opacity: 0, y: 30 },
@@ -57,6 +27,7 @@ const cardVariants = {
 };
 
 const IndustryCard = ({ industry, index }) => {
+  const Icon = ICONS[industry.icon] || ShoppingBag;
   return (
     <motion.div
       custom={index}
@@ -95,7 +66,7 @@ const IndustryCard = ({ industry, index }) => {
           animate={{ scale: [1, 1.08, 1] }}
           transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
         >
-          <industry.icon className="w-8 h-8 text-white" strokeWidth={2} />
+          <Icon className="w-8 h-8 text-white" strokeWidth={2} />
         </motion.div>
       </motion.div>
 
@@ -121,6 +92,7 @@ const IndustryCard = ({ industry, index }) => {
 };
 
 const IndustriesSection = () => {
+  const content = useSection("industries");
   return (
     <section
       id="industries"
@@ -129,7 +101,7 @@ const IndustriesSection = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-20">
           <p className="uppercase text-xs tracking-[0.4em] text-blue-400 dark:text-gray-400 mb-3 font-medium">
-            Industries
+            {content.eyebrow}
           </p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -138,12 +110,12 @@ const IndustriesSection = () => {
             transition={{ duration: 0.6 }}
             className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white"
           >
-            Domain Acceleration
+            {content.heading}
           </motion.h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-16 mt-12 ">
-          {industries.map((industry, index) => (
+          {content.items.map((industry, index) => (
             <IndustryCard
               key={industry.name}
               industry={industry}

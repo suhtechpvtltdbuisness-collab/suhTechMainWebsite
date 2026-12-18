@@ -4,32 +4,13 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import Image from "next/image";
+import { useSection } from "@/components/SiteDataProvider";
 
 export default function WhyChooseUsSection() {
   const [open, setOpen] = useState(0);
 
-  const items = [
-    {
-      title: "Tailored Solutions",
-      content:
-        "We don’t believe in one-size-fits-all. Every solution we build is customized to your unique business goals, workflows, and challenges.",
-    },
-    {
-      title: "Scalable & Future-Ready",
-      content:
-        "We architect systems designed to grow with your business, ensuring long-term performance and reliability.",
-    },
-    {
-      title: "Client-Centric Approach",
-      content:
-        "Transparency, communication, and trust are at the heart of every project we take on.",
-    },
-    {
-      title: "Security & Compliance First",
-      content:
-        "We follow leading standards, security frameworks, and compliance practices to protect your data and operations.",
-    },
-  ];
+  const content = useSection("whyChooseUs");
+  const items = content.items;
 
   //  Auto Rotate Smooth Accordion
   useEffect(() => {
@@ -66,7 +47,7 @@ export default function WhyChooseUsSection() {
             className="w-full h-full"
           >
             <Image
-              src="/images/Why choose us.png"
+              src={content.image}
               alt="Team Image"
               width={800}
               height={650}
@@ -89,7 +70,7 @@ export default function WhyChooseUsSection() {
           className="text-gray-700 dark:text-gray-300 text-left md:text-center lg:text-left"
         >
           <p className="uppercase tracking-[0.3em] text-blue-500 dark:text-blue-400 text-sm mb-3">
-            Why Choose Us
+            {content.eyebrow}
           </p>
 
           <h2 className="
@@ -98,7 +79,7 @@ export default function WhyChooseUsSection() {
             dark:from-purple-400 dark:to-blue-300 
             leading-tight mb-8
           ">
-            Built on Trust, <br /> Driven by Results
+            {content.heading} <br /> {content.headingLine2}
           </h2>
 
           {/* Accordion */}

@@ -12,7 +12,7 @@ import {
   Mail,
   Twitter,
 } from "lucide-react";
-import { useSiteData } from "@/components/SiteDataProvider";
+import { useSection, useSiteData } from "@/components/SiteDataProvider";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
@@ -80,6 +80,7 @@ function FooterSection() {
   // Admin: Page content → Contact & footer, and Settings → Social links.
   const { settings, contact } = useSiteData();
   const footer = contact?.footer || {};
+  const footerColumns = useSection("footerLinks").columns;
   const adminSocial = { ...(contact?.social || {}), ...pickFilled(settings?.social) };
 
   useEffect(() => {
@@ -136,36 +137,15 @@ function FooterSection() {
     ...(adminSocial.twitter ? [{ icon: <Twitter size={20} />, label: "X", href: adminSocial.twitter }] : []),
   ];
 
-  const footerLinks = [
-    {
-      title: "Services",
-      links: [
-        { name: "Web Development", href: "/services/web-development" },
-        { name: "Mobile Apps", href: "/services/mobile-apps" },
-        { name: "Cloud & DevOps", href: "/services/cloud-and-devops" },
-        { name: "AI & Automation", href: "/services/ai-and-automation" },
-      ],
-    },
-    {
-      title: "Solutions",
-      links: [
-        { name: "Cybersecurity", href: "/services/cybersecurity" },
-        { name: "IT Consulting", href: "/services/it-consulting" },
-        { name: "Digital Marketing", href: "/services/digital-marketing" },
-        { name: "SaaS Development", href: "/services/saas-development" },
-        { name: "Support", href: "/services/maintenance-and-support" },
-      ],
-    },
-    {
-      title: "Resources",
-      links: [
-        { name: "Case Studies", href: "/portfolio" },
-        { name: "About us", href: "/industries" },
-        { name: "Careers", href: "/careers" },
-        { name: "Blog", href: "/insights" },
-      ],
-    },
-  ];
+  // Admin: one "Name | /link" per line.
+  const footerLinks = footerColumns.map((column) => ({
+    title: column.title,
+    links: String(column.links || "")
+      .split("\n")
+      .map((line) => line.split("|").map((part) => part.trim()))
+      .filter(([name, href]) => name && href)
+      .map(([name, href]) => ({ name, href })),
+  }));
 
   const handleSubscribe = async (e) => {
     e.preventDefault();

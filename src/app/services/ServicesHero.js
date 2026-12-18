@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useSection } from "@/components/SiteDataProvider";
 
 export default function ServicesHero() {
   const router = useRouter();
+  const content = useSection("servicesHero");
 
   return (
     <section className="relative pb-24 md:pb-32 lg:pb-44">
@@ -19,16 +21,16 @@ export default function ServicesHero() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 md:mb-14">
           {/* LEFT TEXT */}
           <h2 className="max-w-3xl text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
-            Comprehensive IT Services for{" "}
-            <span className="text-[#6F44FB]">Modern Businesses</span> Across India
+            {content.headingStart}{" "}
+            <span className="text-[#6F44FB]">{content.headingHighlight}</span> {content.headingEnd}
           </h2>
 
           {/* RIGHT BUTTON */}
           <button
-            onClick={() => router.push("/contact")}
+            onClick={() => router.push(content.buttonHref)}
             className="px-7 py-3 w-fit shrink-0 rounded-full bg-gradient-to-r from-[#9616FB] to-[#3459FB] text-white font-medium shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
           >
-            Get Started
+            {content.buttonLabel}
           </button>
         </div>
 
@@ -37,7 +39,7 @@ export default function ServicesHero() {
           {/* IMAGE CARD 1 */}
           <div className="relative rounded-[24px] overflow-hidden bg-white aspect-[548/292] sm:col-span-2 lg:col-span-1">
             <Image
-              src="/images/Service_Hero_Teams.svg"
+              src={content.image}
               alt="Team"
               fill
               sizes="(min-width: 1024px) 42vw, 100vw"
@@ -49,11 +51,11 @@ export default function ServicesHero() {
           {/* STATS CARD */}
           <div className="rounded-[24px] bg-gradient-to-br from-[#D5BFFF] to-[#F4F4F4] p-4 flex flex-col justify-between min-h-[220px] sm:aspect-auto lg:aspect-[301/292]">
             <div>
-              <p className="text-sm text-gray-600">Satisfied</p>
-              <p className="text-sm text-gray-600">Customers</p>
+              <p className="text-sm text-gray-600">{content.statLine1}</p>
+              <p className="text-sm text-gray-600">{content.statLine2}</p>
             </div>
 
-            <h3 className="text-3xl font-bold text-gray-900">200K+</h3>
+            <h3 className="text-3xl font-bold text-gray-900">{content.statValue}</h3>
 
             <img
               src="/images/Avatar Group.svg"
@@ -65,7 +67,7 @@ export default function ServicesHero() {
           {/* IMAGE CARD 2 */}
           <div className="relative rounded-[24px] overflow-hidden bg-white aspect-[407/292]">
             <Image
-              src="/images/Service_Hero_Meetings.svg"
+              src={content.secondImage}
               alt="Meeting"
               fill
               sizes="(min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw"

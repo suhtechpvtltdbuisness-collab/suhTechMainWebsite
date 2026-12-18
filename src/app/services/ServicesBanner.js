@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useSection } from "@/components/SiteDataProvider";
 
 export default function ServicesBanner() {
+  const content = useSection("servicesBanner");
   return (
     <section className="py-24 bg-white dark:bg-gray-950">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
@@ -35,16 +37,16 @@ export default function ServicesBanner() {
             {/* LEFT CONTENT – 50% */}
             <div className="w-full md:w-1/2 z-10">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 leading-tight">
-                Try Risk Free With 30-Day <br />
-                <span className="text-[#D6CBFF]">Money-Back Guarantee!</span>
+                {content.heading} <br />
+                <span className="text-[#D6CBFF]">{content.highlight}</span>
               </h2>
 
               <p className="text-purple-100 mb-8 text-sm sm:text-base">
-                If You Are Not Satisfied, We Will Refund Your Payment – No Questions Asked
+                {content.text}
               </p>
 
               <Link
-                href="/#contact"
+                href={content.buttonHref}
                 className="
                   inline-flex
                   items-center
@@ -60,7 +62,7 @@ export default function ServicesBanner() {
                   transition
                 "
               >
-                Join Us Now
+                {content.buttonLabel}
               </Link>
             </div>
 
@@ -70,7 +72,7 @@ export default function ServicesBanner() {
 
           {/* IMAGE (DESKTOP – does NOT affect card height) */}
           <img
-            src="/images/Men_Image.svg"
+            src={content.image}
             alt="CTA Illustration"
             className="
               hidden
@@ -87,7 +89,7 @@ export default function ServicesBanner() {
 
           {/* IMAGE (MOBILE/TABLET – normal flow) */}
           <img
-  src="/images/Men_Image.svg"
+  src={content.image}
   alt="CTA Illustration"
   className="
     md:hidden

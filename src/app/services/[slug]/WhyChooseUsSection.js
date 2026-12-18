@@ -12,141 +12,19 @@ import {
   Layers,
   Cloud,
 } from "lucide-react";
+import { useSection } from "@/components/SiteDataProvider";
 
-/* ===============================
-   HEADER CONTENT PER SERVICE
-================================ */
-const headerContent = {
-  "web-development": {
-    title: "Why Choose Us",
-    description:
-      "Your Cloud Journey Deserves the Right Partner. We don’t just move workloads—we build secure, scalable, and future-ready cloud platforms. Our expertise blends modern architecture, proactive security, and dedicated support.",
-  },
-  "mobile-apps": {
-    title: "Why Choose Us",
-    description:
-      "We deliver cost-effective and secure cloud environments crafted to enhance performance and reliability using modern technology and expert assistance.",
-  },
-  "cloud-and-devops": {
-    title: "Why We Are the Best Choice for Your Cloud Journey",
-    description:
-      "We transform businesses with robust cloud strategies powered by DevOps automation, strong governance, and scalable infrastructure.",
-  },
-  "ai-and-automation": {
-    title: "Why Choose Us",
-    description:
-      "Gain hands-on expertise with AI and automation through real-world projects, practical labs, and industry-standard tools.",
-  },
-  cybersecurity: {
-    title: "Why Choose Us",
-    description:
-      "We combine advanced security technologies, proactive monitoring, and expert guidance to protect your business today and tomorrow.",
-  },
-  "it-consulting": {
-    title: "Why Choose Us",
-    description:
-      "We bridge business needs with technology solutions to improve efficiency, reduce costs, and support growth.",
-  },
-  "digital-marketing": {
-    title: "Why Choose Us",
-    description:
-      "We combine creative content, targeted campaigns, and clear analytics to grow your visibility, leads, and sales.",
-  },
-  "saas-development": {
-    title: "Why Choose Us",
-    description:
-      "We build scalable SaaS platforms with enterprise-grade security and modern architecture from MVP to production.",
-  },
-  "maintenance-and-support": {
-    title: "Why Choose Us",
-    description:
-      "Proactive monitoring, expert support, and scalable maintenance strategies to keep your systems stable and future-ready.",
-  },
-  "startup-solutions": {
-    title: "Why Choose Us",
-    description:
-      "We help startups launch fast with secure, scalable technology—from MVP to growth stage.",
-  },
-};
-
-/* ===============================
-   CARDS DATA
-================================ */
-const items = [
-  {
-    title: "Cutting Edge Technology",
-    description: "Modern cloud platforms built for speed and growth.",
-    icon: Code2,
-  },
-  {
-    title: "Advance Security",
-    description: "Robust security frameworks that protect every layer.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Exceptional Support",
-    description: "24/7 expert support you can rely on.",
-    icon: LifeBuoy,
-  },
-  {
-    title: "Proven Track Record",
-    description: "Trusted experience in successful cloud transformations.",
-    icon: Briefcase,
-  },
-  {
-    title: "Seamless Integration",
-    description: "Smooth integration with zero disruption.",
-    icon: Layers,
-  },
-  {
-    title: "Future Ready Solutions",
-    description: "Scalable solutions designed for tomorrow.",
-    icon: Cloud,
-  },
-];
-
-const marketingItems = [
-  {
-    title: "Data Driven Strategy",
-    description: "Campaigns planned around your audience and goals.",
-    icon: Code2,
-  },
-  {
-    title: "Creative Content",
-    description: "Posts, reels, and ad creatives that match your brand.",
-    icon: Layers,
-  },
-  {
-    title: "Targeted Advertising",
-    description: "Google and Meta ads focused on quality leads.",
-    icon: Briefcase,
-  },
-  {
-    title: "SEO Growth",
-    description: "Better search rankings and steady organic traffic.",
-    icon: Cloud,
-  },
-  {
-    title: "Transparent Reporting",
-    description: "Clear numbers on traffic, leads, and ad spend.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Dedicated Support",
-    description: "A team that stays with you and keeps optimizing.",
-    icon: LifeBuoy,
-  },
-];
+const ICONS = { Code2, ShieldCheck, LifeBuoy, Briefcase, Layers, Cloud };
 
 export default function WhyChooseUsSection({ slug }) {
   const [active, setActive] = useState(0);
 
-  const cards = slug === "digital-marketing" ? marketingItems : items;
+  const content = useSection("serviceWhy");
+  const cards = slug === "digital-marketing" ? content.marketingCards : content.cards;
 
-  const header = headerContent[slug] || {
-    title: "Why Choose Us",
-    description:
-      "We deliver secure, scalable, and future-ready digital solutions.",
+  const header = content.headers.find((h) => h.slug === slug) || {
+    title: content.defaultTitle,
+    description: content.defaultDescription,
   };
 
   return (
@@ -169,7 +47,7 @@ export default function WhyChooseUsSection({ slug }) {
         {/* CARDS */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {cards.map((item, i) => {
-            const Icon = item.icon;
+            const Icon = ICONS[item.icon] || Code2;
             const isActive = i === active;
 
             return (

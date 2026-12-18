@@ -4,9 +4,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, CheckCircle, Plus, Send } from "lucide-react";
 import { useRef, useState } from "react";
 import { mergeBySlug } from "@/lib/merge";
+import { useSection } from "@/components/SiteDataProvider";
 
 /** `items`: FAQs from the admin, shown first; built-in questions follow. */
 function FAQSection({ items }) {
+  const content = useSection("faq");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -106,10 +108,10 @@ function FAQSection({ items }) {
               className="mb-12 text-left md:text-center lg:text-left"
             >
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent leading-tight" style={{ lineHeight: '1.1' }}>
-                Frequently Asked Questions
+                {content.heading}
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300">
-                Everything you need to know about our process and delivery.
+                {content.subheading}
               </p>
             </motion.div>
 

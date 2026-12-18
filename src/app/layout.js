@@ -193,10 +193,11 @@ export const metadata = {
 
 export default async function RootLayout({ children }) {
   // Admin-managed site data for the NavBar and Footer (falls back to built-in content).
-  const [settings, contact, navigation] = await Promise.all([
+  const [settings, contact, navigation, sections] = await Promise.all([
     getSettings(),
     getPageContent("contact"),
     getPageContent("navigation"),
+    getPageContent("sections"),
   ]);
 
   const structuredData = {
@@ -323,7 +324,7 @@ export default async function RootLayout({ children }) {
           enableSystem
           disableTransitionOnChange
         >
-          <SiteDataProvider value={{ settings, contact, navigation }}>
+          <SiteDataProvider value={{ settings, contact, navigation, sections }}>
             {children}
           </SiteDataProvider>
         </ThemeProvider>

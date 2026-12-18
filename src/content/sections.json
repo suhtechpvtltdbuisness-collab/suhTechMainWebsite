@@ -1,0 +1,357 @@
+{
+  "industries": {
+    "eyebrow": "Industries",
+    "heading": "Domain Acceleration",
+    "items": [
+      {
+        "name": "FinTech",
+        "detail": "Payments, Lending, Wealth, Compliance.",
+        "icon": "CreditCard"
+      },
+      {
+        "name": "EdTech",
+        "detail": "LMS, Cohort Platforms, Content Marketplaces, Compliance.",
+        "icon": "GraduationCap"
+      },
+      {
+        "name": "E-commerce",
+        "detail": "Payments, Lending, Wealth, Compliance.",
+        "icon": "ShoppingBag"
+      },
+      {
+        "name": "Healthcare",
+        "detail": "HIPAA Portals, Telehealth,",
+        "icon": "Heart"
+      },
+      {
+        "name": "Real Estate",
+        "detail": "PropTech, CRMs, 3D Tours, Broker Ops.",
+        "icon": "Home"
+      },
+      {
+        "name": "Logistics",
+        "detail": "Fleet Tracking, WMS, Route Optimization, Compliance.",
+        "icon": "Truck"
+      }
+    ]
+  },
+  "whyChooseUs": {
+    "eyebrow": "Why Choose Us",
+    "heading": "Built on Trust,",
+    "headingLine2": "Driven by Results",
+    "image": "/images/Why choose us.png",
+    "items": [
+      {
+        "title": "Tailored Solutions",
+        "content": "We don’t believe in one-size-fits-all. Every solution we build is customized to your unique business goals, workflows, and challenges."
+      },
+      {
+        "title": "Scalable & Future-Ready",
+        "content": "We architect systems designed to grow with your business, ensuring long-term performance and reliability."
+      },
+      {
+        "title": "Client-Centric Approach",
+        "content": "Transparency, communication, and trust are at the heart of every project we take on."
+      },
+      {
+        "title": "Security & Compliance First",
+        "content": "We follow leading standards, security frameworks, and compliance practices to protect your data and operations."
+      }
+    ]
+  },
+  "servicesHero": {
+    "headingStart": "Comprehensive IT Services for",
+    "headingHighlight": "Modern Businesses",
+    "headingEnd": "Across India",
+    "buttonLabel": "Get Started",
+    "buttonHref": "/contact",
+    "statLine1": "Satisfied",
+    "statLine2": "Customers",
+    "statValue": "200K+",
+    "image": "/images/Service_Hero_Teams.svg",
+    "secondImage": "/images/Service_Hero_Meetings.svg"
+  },
+  "servicesBanner": {
+    "heading": "Try Risk Free With 30-Day",
+    "highlight": "Money-Back Guarantee!",
+    "text": "If You Are Not Satisfied, We Will Refund Your Payment – No Questions Asked",
+    "buttonLabel": "Join Us Now",
+    "buttonHref": "/#contact",
+    "image": "/images/Men_Image.svg"
+  },
+  "serviceWhy": {
+    "defaultTitle": "Why Choose Us",
+    "defaultDescription": "We deliver secure, scalable, and future-ready digital solutions.",
+    "headers": [
+      {
+        "slug": "web-development",
+        "title": "Why Choose Us",
+        "description": "Your Cloud Journey Deserves the Right Partner. We don’t just move workloads—we build secure, scalable, and future-ready cloud platforms. Our expertise blends modern architecture, proactive security, and dedicated support."
+      },
+      {
+        "slug": "mobile-apps",
+        "title": "Why Choose Us",
+        "description": "We deliver cost-effective and secure cloud environments crafted to enhance performance and reliability using modern technology and expert assistance."
+      },
+      {
+        "slug": "cloud-and-devops",
+        "title": "Why We Are the Best Choice for Your Cloud Journey",
+        "description": "We transform businesses with robust cloud strategies powered by DevOps automation, strong governance, and scalable infrastructure."
+      },
+      {
+        "slug": "ai-and-automation",
+        "title": "Why Choose Us",
+        "description": "Gain hands-on expertise with AI and automation through real-world projects, practical labs, and industry-standard tools."
+      },
+      {
+        "slug": "cybersecurity",
+        "title": "Why Choose Us",
+        "description": "We combine advanced security technologies, proactive monitoring, and expert guidance to protect your business today and tomorrow."
+      },
+      {
+        "slug": "it-consulting",
+        "title": "Why Choose Us",
+        "description": "We bridge business needs with technology solutions to improve efficiency, reduce costs, and support growth."
+      },
+      {
+        "slug": "digital-marketing",
+        "title": "Why Choose Us",
+        "description": "We combine creative content, targeted campaigns, and clear analytics to grow your visibility, leads, and sales."
+      },
+      {
+        "slug": "saas-development",
+        "title": "Why Choose Us",
+        "description": "We build scalable SaaS platforms with enterprise-grade security and modern architecture from MVP to production."
+      },
+      {
+        "slug": "maintenance-and-support",
+        "title": "Why Choose Us",
+        "description": "Proactive monitoring, expert support, and scalable maintenance strategies to keep your systems stable and future-ready."
+      },
+      {
+        "slug": "startup-solutions",
+        "title": "Why Choose Us",
+        "description": "We help startups launch fast with secure, scalable technology—from MVP to growth stage."
+      }
+    ],
+    "cards": [
+      {
+        "title": "Cutting Edge Technology",
+        "description": "Modern cloud platforms built for speed and growth.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Advance Security",
+        "description": "Robust security frameworks that protect every layer.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Exceptional Support",
+        "description": "24/7 expert support you can rely on.",
+        "icon": "LifeBuoy"
+      },
+      {
+        "title": "Proven Track Record",
+        "description": "Trusted experience in successful cloud transformations.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "Seamless Integration",
+        "description": "Smooth integration with zero disruption.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Future Ready Solutions",
+        "description": "Scalable solutions designed for tomorrow.",
+        "icon": "Cloud"
+      }
+    ],
+    "marketingCards": [
+      {
+        "title": "Data Driven Strategy",
+        "description": "Campaigns planned around your audience and goals.",
+        "icon": "Code2"
+      },
+      {
+        "title": "Creative Content",
+        "description": "Posts, reels, and ad creatives that match your brand.",
+        "icon": "Layers"
+      },
+      {
+        "title": "Targeted Advertising",
+        "description": "Google and Meta ads focused on quality leads.",
+        "icon": "Briefcase"
+      },
+      {
+        "title": "SEO Growth",
+        "description": "Better search rankings and steady organic traffic.",
+        "icon": "Cloud"
+      },
+      {
+        "title": "Transparent Reporting",
+        "description": "Clear numbers on traffic, leads, and ad spend.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "title": "Dedicated Support",
+        "description": "A team that stays with you and keeps optimizing.",
+        "icon": "LifeBuoy"
+      }
+    ]
+  },
+  "testimonials": {
+    "heading": "Trusted by Teams Who Demand Excellence",
+    "subheading": "Hear firsthand experiences from the teams we've supported across industries."
+  },
+  "faq": {
+    "heading": "Frequently Asked Questions",
+    "subheading": "Everything you need to know about our process and delivery."
+  },
+  "careers": {
+    "badge": "Internship Opportunities",
+    "headingLine1": "Launch Your Career with",
+    "headingLine2": "Top Internships, PPOs &",
+    "headingHighlight": "Exclusive Rewards!",
+    "text": "PPO is just 1 step away from clicking **hack2Skill.** Showcase your skills, complete with top talent, and get noticed by leading companies.",
+    "features": [
+      {
+        "title": "Internship Opportunities",
+        "text": "Work on real projects and gain experience."
+      },
+      {
+        "title": "PPO for Top Performers",
+        "text": "Top talent gets a chance to earn Pre-Placement Offers."
+      },
+      {
+        "title": "Exciting Rewards",
+        "text": "Win amazing rewards and recognition of your skills."
+      },
+      {
+        "title": "Nationwide Competition",
+        "text": "Compete with talented participants from across India."
+      }
+    ],
+    "buttonLabel": "Register Now & Get Started",
+    "applyEmail": "hr@suhtech.top",
+    "studentsValue": "2K+ Students",
+    "studentsText": "Already Enrolled",
+    "image": "/images/careers_student.png",
+    "cardTitle": "Unlock Career",
+    "cardText": "Opportunities",
+    "openingsHeading": "Open Positions",
+    "openingsText": "Want to make an impact? Check out our active vacancies below."
+  },
+  "offices": {
+    "items": [
+      {
+        "region": "India",
+        "title": "Greater Noida Office",
+        "company": "SUH TECH Private Limited",
+        "address": "8th Floor, Alpha-2, ITHUMS Galleria, Unit No-40\nGreater Noida, Uttar Pradesh 201310, India"
+      },
+      {
+        "region": "India",
+        "title": "Growth & Innovation Hub",
+        "company": "",
+        "address": "Tower A, Global Technology Park\nMarathahalli Outer Ring Road, Varthur Hobli\nBengaluru, Karnataka, India"
+      },
+      {
+        "region": "Singapore",
+        "title": "Global Business & Innovation Centre",
+        "company": "SUH TECH Private Limited",
+        "address": "10 Pasir Panjang Road\n#13-011, Mapletree Business City\nSingapore 117438"
+      },
+      {
+        "region": "Australia",
+        "title": "Overseas Delivery & Outsourcing Centre",
+        "company": "",
+        "address": "Level 9, Suite 9.01\n580 George Street\nSydney, NSW 2000, Australia"
+      }
+    ]
+  },
+  "portfolioCta": {
+    "heading": "See Our Work in Action",
+    "text": "Explore detailed case studies with metrics, timelines, and real-world impact across industries.",
+    "buttonLabel": "View Full Portfolio",
+    "buttonHref": "/portfolio"
+  },
+  "cities": {
+    "heading": "Website Development Company Serving All Major Indian Cities",
+    "intro": "SUH Tech Private Limited is India's leading **website development company** with a proven track record of delivering exceptional web solutions across the nation. We serve businesses in **Mumbai, Bangalore, Delhi, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad**, and 20+ major cities.",
+    "groups": [
+      {
+        "title": "Metro Cities",
+        "items": "Website Development in Mumbai - Navi Mumbai, Thane\nWebsite Development in Bangalore - Bengaluru Tech Hub\nWebsite Development in Delhi NCR - Noida, Gurgaon, Ghaziabad\nWebsite Development in Hyderabad - Cyberabad, Secunderabad"
+      },
+      {
+        "title": "Tier 1 Cities",
+        "items": "Website Development in Chennai - Tamil Nadu\nWebsite Development in Pune - Maharashtra\nWebsite Development in Kolkata - West Bengal\nWebsite Development in Ahmedabad - Gujarat"
+      },
+      {
+        "title": "Tier 2 Cities",
+        "items": "Website Development in Jaipur - Rajasthan\nWebsite Development in Chandigarh - Punjab\nWebsite Development in Lucknow - Uttar Pradesh\nWebsite Development in Kochi - Kerala"
+      },
+      {
+        "title": "Growing Cities",
+        "items": "Website Development in Indore - Madhya Pradesh\nWebsite Development in Bhopal - MP Capital\nWebsite Development in Coimbatore - Tamil Nadu\nWebsite Development in Visakhapatnam - Andhra Pradesh"
+      },
+      {
+        "title": "Industrial Hubs",
+        "items": "Website Development in Surat - Diamond City\nWebsite Development in Nagpur - Maharashtra\nWebsite Development in Vadodara - Gujarat\nWebsite Development in Rajkot - Gujarat"
+      }
+    ],
+    "expertiseTitle": "Our Expertise",
+    "expertise": "Custom Website Development\nE-commerce Solutions\nWeb Application Development\nMobile-Responsive Design\nDevOps & Cloud Services\nDigital Transformation",
+    "whyHeading": "Why Choose SUH Tech for Website Development?",
+    "reasons": [
+      {
+        "title": "🏆 Proven Track Record",
+        "text": "500+ successful website development projects delivered across India with 98% client satisfaction rate."
+      },
+      {
+        "title": "💼 Industry Expertise",
+        "text": "Expert team specializing in e-commerce, healthcare, fintech, education, and enterprise web solutions."
+      },
+      {
+        "title": "⚡ Latest Technology",
+        "text": "Using React, Next.js, Node.js, and modern frameworks for fast, scalable, and secure websites."
+      },
+      {
+        "title": "🎯 Result-Driven",
+        "text": "SEO-optimized, mobile-responsive websites designed to increase conversions and business growth."
+      }
+    ],
+    "ctaTitle": "Looking for the **best website development company in India**?",
+    "ctaText": "Whether you're in Mumbai, Bangalore, Delhi, or any other city, we deliver world-class web solutions tailored to your business needs. Get a free consultation today!"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "html": "<p>This Privacy Notice for SUH Tech Private Limited (\"Company\", \"We\", \"Us\", or \"Our\"), describes how and why we might collect, store, use, and/or share (\"process\") your information when you use our services (\"Services\").</p>\n<ul>\n<li>Visit our website at https://www.suhtech.top or any website of ours that links to this Privacy Notice</li>\n<li>Use our applications or any other application of ours that links to this Privacy Notice</li>\n<li>Engage with us in other related ways — including sales, marketing, or events</li>\n</ul>\n<h2>SUMMARY OF KEY POINTS</h2>\n<p>This summary provides key points from our Privacy Notice. More details can be found in the sections below.</p>\n<p>\n<strong>What Personal Information Do We Process?</strong> We may process personal information depending on how you interact with our services.</p>\n<p>\n<strong>Do We Process Sensitive Information?</strong> No.</p>\n<p>\n<strong>Do We Receive Information From Third Parties?</strong> Yes, from public databases, marketing partners, and social platforms.</p>\n<p>\n<strong>How Do We Keep Your Information Safe?</strong> We use technical and organizational security measures, but no system is 100% secure.</p>\n<p>\n<strong>What Are Your Rights?</strong> Your rights depend on your location and applicable laws.</p>\n<h2>1. WHAT INFORMATION DO WE COLLECT?</h2>\n<h3>Personal Information You Disclose To Us</h3>\n<p>\n<strong>In Short:</strong> We collect personal information you voluntarily provide.</p>\n<ul>\n<li>Name</li>\n<li>Email</li>\n<li>Address</li>\n<li>Preferences</li>\n</ul>\n<p>\n<strong>Sensitive Information:</strong> We do not process sensitive personal information.</p>\n<h3>Information Automatically Collected</h3>\n<p>We automatically collect IP address, device data, browser type, and usage data for security and analytics purposes.</p>\n<h3>Information Collected From Other Sources</h3>\n<p>We may collect limited data from public databases, social media platforms, and marketing partners.</p>"
+  },
+  "terms": {
+    "title": "Terms and Conditions",
+    "html": "<p>These Terms of Service for SUH Tech Private Limited (\"Company\", \"We\", \"Us\", or \"Our\") describe how and why we may collect, store, use, and/or share (\"process\") your information when you use our services (\"Services\").</p>\n<ul>\n<li>Visit our website at https://www.suhtech.top or any website of ours that links to these Terms of Service</li>\n<li>Use our application(s) or any other application of ours that links to these Terms of Service</li>\n<li>Engage with us in other related ways — including sales, marketing, or events</li>\n</ul>\n<h2>SUMMARY OF KEY POINTS</h2>\n<p>This summary provides key points from our Terms of Service. More details are available in the sections below.</p>\n<p>\n<strong>What Personal Information Do We Process?</strong> We may process personal information depending on how you interact with our Services.</p>\n<p>\n<strong>Do We Process Sensitive Information?</strong> No.</p>\n<p>\n<strong>Do We Receive Information From Third Parties?</strong> Yes, from public databases, marketing partners, and social media platforms.</p>\n<p>\n<strong>How Do We Keep Your Information Safe?</strong> We use organizational and technical security measures, but no system is 100% secure.</p>\n<p>\n<strong>What Are Your Rights?</strong> Your rights depend on your location and applicable laws.</p>\n<h2>1. WHAT INFORMATION DO WE COLLECT?</h2>\n<h3>Personal Information You Disclose To Us</h3>\n<p>\n<strong>In Short:</strong> We collect personal information that you voluntarily provide.</p>\n<ul>\n<li>Name</li>\n<li>Email</li>\n<li>Address</li>\n<li>Preferences</li>\n</ul>\n<p>\n<strong>Sensitive Information:</strong> We do not process sensitive information.</p>\n<h3>Information Automatically Collected</h3>\n<p>We automatically collect IP address, device data, browser type, and usage data for security and analytics purposes.</p>\n<h3>Information Collected From Other Sources</h3>\n<p>We may collect limited data from public databases, social media platforms, and marketing partners.</p>"
+  },
+  "footerLinks": {
+    "columns": [
+      {
+        "title": "Services",
+        "links": "Web Development | /services/web-development\nMobile Apps | /services/mobile-apps\nCloud & DevOps | /services/cloud-and-devops\nAI & Automation | /services/ai-and-automation"
+      },
+      {
+        "title": "Solutions",
+        "links": "Cybersecurity | /services/cybersecurity\nIT Consulting | /services/it-consulting\nDigital Marketing | /services/digital-marketing\nSaaS Development | /services/saas-development\nSupport | /services/maintenance-and-support"
+      },
+      {
+        "title": "Resources",
+        "links": "Case Studies | /portfolio\nAbout us | /industries\nCareers | /careers\nBlog | /insights"
+      }
+    ]
+  },
+  "popup": {
+    "heading": "Have a Project in Mind?",
+    "text": "Let's turn your vision into reality. Connect with our team to discuss how we can build something amazing together.",
+    "buttonLabel": "Let's Connect",
+    "dismissLabel": "Maybe Later"
+  }
+}

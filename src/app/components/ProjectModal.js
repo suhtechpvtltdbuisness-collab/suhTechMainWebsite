@@ -4,8 +4,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Rocket, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useSection } from "@/components/SiteDataProvider";
 
 const ProjectModal = () => {
+  const content = useSection("popup");
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
 
@@ -103,10 +105,10 @@ const ProjectModal = () => {
 
               {/* Content */}
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                Have a Project in Mind?
+                {content.heading}
               </h2>
               <p className="text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-                Let's turn your vision into reality. Connect with our team to discuss how we can build something amazing together.
+                {content.text}
               </p>
 
               {/* Actions */}
@@ -115,13 +117,13 @@ const ProjectModal = () => {
                   onClick={handleConnect}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold shadow-lg shadow-purple-500/20 hover:shadow-purple-500/30 hover:-translate-y-0.5 transition-all duration-300"
                 >
-                  Let's Connect <ArrowRight size={18} />
+                  {content.buttonLabel} <ArrowRight size={18} />
                 </button>
                 <button
                   onClick={handleClose}
                   className="px-6 py-3 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
                 >
-                  Maybe Later
+                  {content.dismissLabel}
                 </button>
               </div>
             </div>

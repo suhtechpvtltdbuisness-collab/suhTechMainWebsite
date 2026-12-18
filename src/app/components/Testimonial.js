@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Box from "@/components/ui/box";
 import { mergeBySlug } from "@/lib/merge";
+import { useSection } from "@/components/SiteDataProvider";
 
 /**
  * TestimonialsMarquee (updated card styling)
@@ -14,6 +15,7 @@ import { mergeBySlug } from "@/lib/merge";
 
 /** `items`: testimonials from the admin, shown first; built-in ones follow. */
 const TestimonialsMarquee = ({ items }) => {
+  const content = useSection("testimonials");
   const builtIn = [
     {
       id: 1,
@@ -78,10 +80,10 @@ const TestimonialsMarquee = ({ items }) => {
       <div className="max-w-7xl mx-auto">
         <div className="text-left md:text-center mb-8 lg:mb-16">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-blue-300">
-            Trusted by Teams Who Demand Excellence
+            {content.heading}
           </h1>
           <p className="text-sm sm:text-base lg:text-normal text-gray-700 dark:text-gray-300 mt-4 w-full">
-            Hear firsthand experiences from the teams we've supported across industries.
+            {content.subheading}
           </p>
         </div>
 
