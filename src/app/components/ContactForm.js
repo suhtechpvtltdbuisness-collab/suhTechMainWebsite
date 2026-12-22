@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useRef, useState } from "react";
 import { useSection, useSiteData } from "@/components/SiteDataProvider";
+import { trackMeta } from "@/lib/metaTrack";
 
 const DEFAULT_HEADING = "Got questions? We're always here to help";
 const filled = (v) => (typeof v === "string" && v.trim() ? v.trim() : "");
@@ -58,14 +59,12 @@ export default function ContactSection() {
       const response = await axios.post("/api/contact", formData);
 
       if (response.data.success) {
+        const lead = { name: formData.name, email: formData.email, phone: formData.phone };
         setSubmitStatus({ type: "success", message: "Message sent successfully!" });
         setFormData({ name: "", email: "", phone: "", message: "" });
 
-        // Meta Pixel Lead: only after the API confirms success. No parameters
-        // are sent, so no form data (name/email/message) reaches Meta.
-        try {
-          if (typeof window.fbq === "function") window.fbq("track", "Lead");
-        } catch {}
+        // Meta Lead: hashed in the browser, sent via Pixel + Conversions API (deduplicated).
+        trackMeta("Lead", lead);
       }
     } catch (error) {
       setSubmitStatus({

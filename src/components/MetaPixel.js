@@ -1,25 +1,28 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-
-const META_PIXEL_ID = "2168624320755640";
+import { META_PIXEL_ID } from "@/lib/metaShared";
+import { initPixel, trackMeta } from "@/lib/metaTrack";
 
 export default function MetaPixel() {
   const pathname = usePathname();
-  const isFirstRender = useRef(true);
-
-  // The base snippet already fires PageView on the initial load, so only
-  // client-side route changes after that need an explicit PageView.
+  // Init (with advanced matching) and fire PageView on load and on every
+  // client-side route change. The base snippet below only loads the library.
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-    if (typeof window.fbq === "function") {
-      window.fbq("track", "PageView");
-    }
+    let tries = 0;
+    const run = () => {
+      if (typeof window.fbq === "function") {
+        initPixel();
+        trackMeta("PageView");
+      } else if (tries++ < 50) {
+        timer = setTimeout(run, 100);
+      }
+    };
+    let timer;
+    run();
+    return () => clearTimeout(timer);
   }, [pathname]);
 
   return (
@@ -38,8 +41,6 @@ export default function MetaPixel() {
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
             fbq('set', 'autoConfig', false, '${META_PIXEL_ID}');
-            fbq('init', '${META_PIXEL_ID}');
-            fbq('track', 'PageView');
           `,
         }}
       />
