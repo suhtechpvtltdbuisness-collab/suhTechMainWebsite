@@ -60,7 +60,7 @@ test("sendToMeta posts to the pixel's /events endpoint; no token => skipped", as
   assert.deepEqual(await sendToMeta({ event_name: "Lead" }, { token: "", fetchImpl }), { skipped: true });
   const r = await sendToMeta({ event_name: "Lead" }, { token: "TKN", fetchImpl });
   assert.equal(r.events_received, 1);
-  assert.match(calls[0].url, /\/2168624320755640\/events\?access_token=TKN$/);
+  assert.match(calls[0].url, /\/1645508677262774\/events\?access_token=TKN$/);
   assert.equal(calls[0].body.data[0].event_name, "Lead");
 });
 test("helpers: ip + cookie parsing", () => {

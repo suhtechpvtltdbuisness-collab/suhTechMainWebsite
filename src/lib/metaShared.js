@@ -1,7 +1,7 @@
 // Shared by the browser and the server: normalisation + SHA-256 hashing of
 // customer information parameters, following Meta's Conversions API rules.
 
-export const META_PIXEL_ID = "2168624320755640";
+export const META_PIXEL_ID = "1645508677262774";
 
 const HASHED = /^[a-f0-9]{64}$/i;
 export const isHashed = (v) => typeof v === "string" && HASHED.test(v);
