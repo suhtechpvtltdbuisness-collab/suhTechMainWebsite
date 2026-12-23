@@ -1,6 +1,5 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import Script from "next/script";
-import MetaPixel from "@/components/MetaPixel";
 import "./globals.css";
 import { SiteDataProvider } from "@/components/SiteDataProvider";
 import { getPageContent, getSettings } from "@/lib/suhApi";
@@ -298,6 +297,24 @@ export default async function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
+        {/* Meta Pixel Code */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1645508677262774');
+fbq('track', 'PageView');
+`,
+          }}
+        />
+        {/* End Meta Pixel Code */}
 
         <script
           type="application/ld+json"
@@ -316,7 +333,10 @@ export default async function RootLayout({ children }) {
           src="https://t.contentsquare.net/uxa/316925807530f.js"
         />
 
-        <MetaPixel />
+        <noscript>
+          <img height="1" width="1" style={{ display: "none" }} alt=""
+            src="https://www.facebook.com/tr?id=1645508677262774&ev=PageView&noscript=1" />
+        </noscript>
 
         <ThemeProvider
           attribute="class"

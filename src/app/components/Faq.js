@@ -5,7 +5,6 @@ import { AlertCircle, CheckCircle, Plus, Send } from "lucide-react";
 import { useRef, useState } from "react";
 import { mergeBySlug } from "@/lib/merge";
 import { useSection } from "@/components/SiteDataProvider";
-import { trackMeta } from "@/lib/metaTrack";
 
 /** `items`: FAQs from the admin, shown first; built-in questions follow. */
 function FAQSection({ items }) {
@@ -49,13 +48,9 @@ function FAQSection({ items }) {
 
       if (!response.ok) throw new Error(result.error || "Failed to submit");
 
-      const lead = { name: formData.name, email: formData.email };
       setSubmitSuccess(true);
       setFormData({ name: "", email: "", interest: "", favorite: "" });
       setTimeout(() => setSubmitSuccess(false), 5000);
-
-      // Meta Lead: hashed in the browser, sent via Pixel + Conversions API (deduplicated).
-      trackMeta("Lead", lead);
     } catch (error) {
       setSubmitError(error.message);
     } finally {
