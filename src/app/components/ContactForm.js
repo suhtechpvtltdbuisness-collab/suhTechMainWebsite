@@ -60,6 +60,9 @@ export default function ContactSection() {
       if (response.data.success) {
         setSubmitStatus({ type: "success", message: "Message sent successfully!" });
         setFormData({ name: "", email: "", phone: "", message: "" });
+
+        // Meta Lead: only after the server confirms the submission.
+        window.fbq?.("track", "Lead");
       }
     } catch (error) {
       setSubmitStatus({

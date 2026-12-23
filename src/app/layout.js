@@ -1,5 +1,6 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import Script from "next/script";
+import MetaEvents from "@/components/MetaEvents";
 import "./globals.css";
 import { SiteDataProvider } from "@/components/SiteDataProvider";
 import { getPageContent, getSettings } from "@/lib/suhApi";
@@ -332,6 +333,8 @@ fbq('track', 'PageView');
           strategy="afterInteractive"
           src="https://t.contentsquare.net/uxa/316925807530f.js"
         />
+
+        <MetaEvents />
 
         <noscript>
           <img height="1" width="1" style={{ display: "none" }} alt=""
