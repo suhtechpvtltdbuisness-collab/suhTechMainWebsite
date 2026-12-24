@@ -61,8 +61,9 @@ export default function ContactSection() {
         setSubmitStatus({ type: "success", message: "Message sent successfully!" });
         setFormData({ name: "", email: "", phone: "", message: "" });
 
-        // Meta Lead: only after the server confirms the submission.
-        window.fbq?.("track", "Lead");
+        // Meta Lead: only after the server confirms the submission. The server sends the
+        // same event with the same ID, so Meta counts the two as one.
+        window.fbq?.("track", "Lead", {}, { eventID: response.data.eventId });
       }
     } catch (error) {
       setSubmitStatus({

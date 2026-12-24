@@ -1,9 +1,10 @@
 import { SUH_API_URL } from "@/lib/suhApi";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { corsHeaders, handleCORS } from "@/lib/cors";
 import { getContactConfig } from "@/lib/contactConfig";
 import { sendContactEmail } from "@/lib/contactMail";
 import { listContactMessages, saveContactMessage } from "@/lib/contactStore";
+import { buildLeadEvent, sendMetaEvent } from "@/lib/metaCapi";
 import { verifyToken } from "@/middleware/auth";
 
 export async function OPTIONS() {
@@ -45,6 +46,24 @@ async function submitViaBackend(backendApiUrl, payload) {
   return data?.data || data || payload;
 }
 
+/**
+ * Success response for a stored/delivered enquiry. Sends the Meta Lead event after
+ * the response, and returns its ID so the browser Pixel can use the same one.
+ */
+function leadSuccess(request, data) {
+  const eventId = crypto.randomUUID();
+  try {
+    const event = buildLeadEvent(request, eventId);
+    after(() => sendMetaEvent(event));
+  } catch (error) {
+    console.error(`[meta-capi] Lead ${eventId} not scheduled: ${error.name}`);
+  }
+  return NextResponse.json(
+    { success: true, message: "Contact form submitted successfully", ...data, eventId },
+    { headers: corsHeaders() },
+  );
+}
+
 export async function POST(request) {
   try {
     const corsResponse = handleCORS(request);
@@ -79,10 +98,7 @@ export async function POST(request) {
     // Preferred path: the SUH Tech API (admin panel → Leads).
     try {
       contact = await submitToSuhApi(payload);
-      return NextResponse.json(
-        { success: true, message: "Contact form submitted successfully", contact },
-        { headers: corsHeaders() },
-      );
+      return leadSuccess(request, { contact });
     } catch (error) {
       if (error.validation) {
         return NextResponse.json({ error: error.message }, { status: 400, headers: corsHeaders() });
@@ -94,15 +110,7 @@ export async function POST(request) {
     try {
       contact = await submitViaBackend(backendApiUrl, payload);
       emailed = true;
-      return NextResponse.json(
-        {
-          success: true,
-          message: "Contact form submitted successfully",
-          contact,
-          emailed,
-        },
-        { headers: corsHeaders() },
-      );
+      return leadSuccess(request, { contact, emailed });
     } catch (error) {
       errors.push(`backend: ${error.message}`);
     }
@@ -140,24 +148,19 @@ export async function POST(request) {
       );
     }
 
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Contact form submitted successfully",
-        contact: contact
-          ? {
-              id: contact.id,
-              name: contact.name,
-              email: contact.email,
-              phone: contact.phone,
-              message: contact.message,
-              createdAt: contact.created_at || contact.createdAt,
-            }
-          : payload,
-        emailed,
-      },
-      { headers: corsHeaders() },
-    );
+    return leadSuccess(request, {
+      contact: contact
+        ? {
+            id: contact.id,
+            name: contact.name,
+            email: contact.email,
+            phone: contact.phone,
+            message: contact.message,
+            createdAt: contact.created_at || contact.createdAt,
+          }
+        : payload,
+      emailed,
+    });
   } catch (error) {
     return NextResponse.json(
       { error: error.message || "Failed to submit contact form" },
