@@ -16,6 +16,9 @@ function createTransporter(smtpUser, smtpPass) {
       user: smtpUser,
       pass: smtpPass,
     },
+    connectionTimeout: 5000,
+    greetingTimeout: 5000,
+    socketTimeout: 8000,
   });
 }
 
@@ -86,6 +89,7 @@ export async function sendContactEmail({ name, email, phone, message }) {
     `,
   });
 
+  // The enquiry has reached us by now, so a failed acknowledgement is not a failed submission.
   const ack = acknowledgmentContent(name, message);
   await transporter.sendMail({
     from: `"SUH Tech" <${smtpUser}>`,
@@ -94,5 +98,5 @@ export async function sendContactEmail({ name, email, phone, message }) {
     subject: "We've received your message — SUH Tech",
     text: ack.text,
     html: ack.html,
-  });
+  }).catch((error) => console.error(`[contact] acknowledgement not sent: ${error.code || error.name}`));
 }

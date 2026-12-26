@@ -14,6 +14,8 @@ function getPool() {
       connectionString: databaseUrl,
       ssl: { rejectUnauthorized: false },
       max: 2,
+      connectionTimeoutMillis: 5000,
+      query_timeout: 5000,
     });
   }
 

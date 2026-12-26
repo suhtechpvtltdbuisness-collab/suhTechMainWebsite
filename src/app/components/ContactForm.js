@@ -3,8 +3,10 @@
 import axios from "axios";
 import { motion } from "framer-motion";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { useSection, useSiteData } from "@/components/SiteDataProvider";
+import { createEventId, trackLead } from "@/lib/metaPixel";
 
 const DEFAULT_HEADING = "Got questions? We're always here to help";
 const filled = (v) => (typeof v === "string" && v.trim() ? v.trim() : "");
@@ -31,6 +33,7 @@ export default function ContactSection() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const [shareWithMeta, setShareWithMeta] = useState(false);
   const isSubmittingRef = useRef(false);
 
   const handleChange = (e) => {
@@ -55,15 +58,18 @@ export default function ContactSection() {
     setIsSubmitting(true);
 
     try {
-      const response = await axios.post("/api/contact", formData);
+      // One ID per submission, shared by the browser and server Lead events.
+      const eventId = createEventId();
+      const response = await axios.post("/api/contact", { ...formData, eventId });
 
       if (response.data.success) {
         setSubmitStatus({ type: "success", message: "Message sent successfully!" });
         setFormData({ name: "", email: "", phone: "", message: "" });
 
-        // Meta Lead: only after the server confirms the submission. The server sends the
-        // same event with the same ID, so Meta counts the two as one.
-        window.fbq?.("track", "Lead", {}, { eventID: response.data.eventId });
+        // Meta Lead: only after the server confirms the submission. The visitor's details
+        // are added (hashed) only if they ticked the box.
+        trackLead(response.data.eventId || eventId, shareWithMeta ? formData : null);
+        setShareWithMeta(false);
       }
     } catch (error) {
       setSubmitStatus({
@@ -395,6 +401,21 @@ export default function ContactSection() {
                     "
                   ></textarea>
                 </div>
+
+                {/* Optional consent: without it, no contact details go to Meta */}
+                <label className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-400">
+                  <input
+                    type="checkbox"
+                    name="shareWithMeta"
+                    checked={shareWithMeta}
+                    onChange={(e) => setShareWithMeta(e.target.checked)}
+                    className="mt-0.5 accent-purple-600"
+                  />
+                  <span>
+                    Optional: share my name, email and phone in hashed form with Meta to measure ads. See our{" "}
+                    <Link href="/privacy-policy" className="underline">privacy policy</Link>.
+                  </span>
+                </label>
 
                 {/* Status Message */}
                 {submitStatus && (

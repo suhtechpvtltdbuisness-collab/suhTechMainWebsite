@@ -16,6 +16,13 @@ function sourceUrl(request) {
   return `${origin}/`;
 }
 
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+/** The submission's event ID from the browser, or a new one if it is missing or not a UUID. */
+export function leadEventId(value) {
+  return typeof value === "string" && UUID.test(value) ? value : crypto.randomUUID();
+}
+
 export function buildLeadMeta(request, eventId) {
   const { headers, cookies } = request;
   return {
